@@ -6,7 +6,7 @@
 - **官网与直链下载 / Website**: [https://paraleaf.dev](https://paraleaf.dev)
 - **历史版本 / Releases**: [GitHub Releases](https://github.com/para-leaf/paraleaf/releases)
 - **问题与建议 / Feedback**: [GitHub Issues](https://github.com/para-leaf/paraleaf/issues)
-- **隐私政策 / Privacy**: [https://paraleaf.dev/privacy.html](https://paraleaf.dev/privacy.html)
+- **隐私政策 / Privacy**: [https://paraleaf.dev/privacy](https://paraleaf.dev/privacy)
 
 ![ParaLeaf Preview](site/assets/og-cover.png)
 
@@ -25,7 +25,7 @@
 
 - 正式包名：`app.paraleaf`（安装包仅 **2.20 MB**，仅申请 `INTERNET` 唯一权限）
 - 最新版本：`v0.1.0-beta`（Android 8.0+ / ARM64）
-- APK SHA-256：`4710b10a49c5acd83e9c37fcd951222bac881512cf91e339f63a646872de6fe1`
+- APK SHA-256：`dc338f607020508f7da2507b175c377cf61e7d5eeb7eba0468c1690b749c7d0f`
 - 签名证书 SHA-256：`90c8af8376921cefcef39aaff5456d035e33c7f5d8c03259fd764c4debf00419`
 
 > 本仓库用于 ParaLeaf 官方发布、官网托管与用户反馈收集。ParaLeaf 本体完全免费，无广告、无埋点、不收集任何个人数据。

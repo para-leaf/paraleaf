@@ -1,0 +1,42 @@
+name: Publish Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create GitHub Release with APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          VER="${TAG#v}"
+          APK="site/downloads/ParaLeaf-${VER}.apk"
+          if [ ! -f "$APK" ]; then
+            APK=$(ls site/downloads/ParaLeaf-*.apk | head -n 1)
+          fi
+          SHA=$(sha256sum "$APK" | awk '{print $1}')
+          NOTES=$(cat <<EOF
+          ## ParaLeaf ${TAG}
+
+          - **官网直链下载**: https://paraleaf.dev
+          - **正式包名**: \`app.paraleaf\` (Android 8.0+ / ARM64)
+          - **APK SHA-256**: \`${SHA}\`
+          - **隐私政策**: https://paraleaf.dev/privacy
+
+          覆盖安装将自动保留你的原有书签、个人词表与离线模型。
+          EOF
+          )
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" --title "ParaLeaf ${TAG}" --notes "$NOTES"
+          fi

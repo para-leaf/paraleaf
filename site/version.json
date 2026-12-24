@@ -6,7 +6,7 @@
   "minSdk": 26,
   "abi": "arm64-v8a",
   "sizeBytes": 2209365,
-  "sha256": "4710b10a49c5acd83e9c37fcd951222bac881512cf91e339f63a646872de6fe1",
+  "sha256": "dc338f607020508f7da2507b175c377cf61e7d5eeb7eba0468c1690b749c7d0f",
   "certSha256": "90c8af8376921cefcef39aaff5456d035e33c7f5d8c03259fd764c4debf00419",
   "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.0-beta.apk",
   "releaseNotes": "首个正式包名公测版（app.paraleaf）：双语对照阅读、划词/长按自定义译名词表、默认屏蔽悬浮广告与弹窗、支持 Google 在线 / 有道国内直连 / 混元 1.8B 本地离线精译 / 自带接口。"
