@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 / Privacy Policy — ParaLeaf</title>
+<style>
+  :root { --paper:#F5F2EB; --card:#FCFBF8; --ink:#1C1917; --muted:#5C564F; --sage:#3D5E51; --line:rgba(28,25,23,0.10); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--paper); color:var(--ink); font-family:-apple-system,"PingFang SC","SF Pro Text",sans-serif; line-height:1.75; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:36px 24px 72px; }
+  a { color:var(--sage); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--line); margin-bottom:32px; font-size:14.5px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:32px 30px; }
+  h1 { font-size:28px; font-weight:700; letter-spacing:-0.02em; margin-bottom:6px; }
+  .date { font-size:13.5px; color:var(--muted); margin-bottom:26px; }
+  h2 { font-size:18px; font-weight:700; margin:24px 0 8px; }
+  p, li { font-size:15px; color:#332F2B; margin-bottom:10px; }
+  ul { padding-left:20px; margin-bottom:12px; }
+  hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/">← 返回 ParaLeaf 首页</a>
+    <span>paraleaf.dev</span>
+  </div>
+  <main class="card">
+    <h1>隐私政策 / Privacy Policy</h1>
+    <div class="date">生效日期 / Effective Date: 2026-04-20 · 包名 / Package ID: app.paraleaf</div>
+
+    <h2>1. 我们不收集你的个人数据</h2>
+    <p>ParaLeaf 没有账号体系，不含任何第三方广告 SDK、统计 SDK 或行为埋点。开发者不会、也无法获取你的浏览记录、书签、自定义词表或 API 密钥。</p>
+
+    <h2>2. 全部个人数据仅保存在本地</h2>
+    <ul>
+      <li>你的书签、历史记录、快捷站点与个人自定义词表均只保存在你的设备本地存储中。</li>
+      <li>如果你填写了自带接口（第三方大模型 API Key），密钥通过 Android 系统密钥库加密存储于本地，绝不会上传至 ParaLeaf 服务器。</li>
+      <li>ParaLeaf 仅申请 <code>INTERNET</code> 唯一网络权限，用于加载你主动访问的网页及你主动触发的翻译请求。</li>
+    </ul>
+
+    <h2>3. 翻译请求与第三方服务</h2>
+    <ul>
+      <li>当你主动点击「翻译」并选择在线翻译引擎（Google 在线、有道在线或你自己配置的第三方接口）时，当前网页中需要翻译的正文片段会直接从你的设备发送至对应翻译服务，受该服务各自的隐私条款约束。请勿对包含个人密码、银行卡号或机密信息的页面开启在线翻译。</li>
+      <li>当你选择「离线精译 · 混元」且完成本地模型安装后，翻译推理完全在你的手机本地运行，不向任何网络发送正文内容。</li>
+    </ul>
+
+    <h2>4. 联系我们</h2>
+    <p>如对隐私保护有任何疑问，请联系：<a href="mailto:hi@paraleaf.dev">hi@paraleaf.dev</a></p>
+
+    <hr>
+
+    <h2>English Summary</h2>
+    <p>ParaLeaf (<code>app.paraleaf</code>) collects zero personal data, includes no analytics or advertising SDKs, and requests only the <code>INTERNET</code> permission. Bookmarks, history, custom glossaries, and encrypted API keys remain strictly on your device. When you actively trigger online translation, only the visible webpage text is sent directly from your device to the translation provider you selected. Offline translation runs 100% locally on-device. Contact: <a href="mailto:hi@paraleaf.dev">hi@paraleaf.dev</a>.</p>
+  </main>
+</div>
+</body>
+</html>
