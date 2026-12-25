@@ -25,10 +25,16 @@
 
 ## 安装与校验 / Download & Verify
 
-- 正式包名：`app.paraleaf`（安装包仅 **2.35 MB**，仅申请 `INTERNET` 唯一权限）
-- 最新版本：`v0.1.1-beta`（`versionCode 2`，Android 8.0+ / ARM64）
-- APK SHA-256：`608aad35e09243845086f2189bd2cc9354582a8ecbe88c75d9a14f6571589b1d`
+- 正式包名：`app.paraleaf`（安装包仅 **2.36 MB**，仅申请 `INTERNET` 唯一权限）
+- 最新版本：`v0.1.2-beta`（`versionCode 3`，Android 8.0+ / ARM64）
+- APK SHA-256：`03aa5246017096dd14eb66e9be1fbc9d5f008a265fe5c99c13e7bb23ba69d2b0`
 - 签名证书 SHA-256：`90c8af8376921cefcef39aaff5456d035e33c7f5d8c03259fd764c4debf00419`
+
+### 最新更新（v0.1.2-beta）
+
+- 修复 Google 翻译（尤其日译中）偶发中途输出英文句的问题，新增目标语校验、显式源语重试与英文片段自动补译。
+- 修复添加自定义译名后 Google 偶发跳过该段（切混元正常、切回谷歌仍跳过）的问题，增加单段自愈重试、占位符宽容还原与去掩码兜底，并拒绝缓存未译结果。
+- 词表输入框提示与「填入常见示例」全面改为无 IP 中立样例。
 
 ## 请开发者喝杯咖啡 / Buy Me a Coffee
 
