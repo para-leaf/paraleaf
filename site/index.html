@@ -23,9 +23,13 @@
     --terra: #A65236;
     --terra-tint: rgba(166, 82, 54, 0.10);
     --line: rgba(28, 25, 23, 0.09);
+    --pl-purple: #6B2B79;
+    --pl-purple-dark: #572164;
+    --pl-purple-tint: rgba(107, 43, 121, 0.11);
+    --pl-purple-tint-strong: rgba(107, 43, 121, 0.17);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body {
     background:
       radial-gradient(760px 440px at 88% -4%, rgba(61, 94, 81, 0.085), transparent 70%),
@@ -35,16 +39,25 @@
     font-family: -apple-system, "PingFang SC", "SF Pro Display", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
   a { color: inherit; text-decoration: none; }
+  button, input { font-family: inherit; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  /* Focus ring */
+  :focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 2px;
+  }
 
   /* Nav */
   nav {
     display: flex; align-items: center; justify-content: space-between;
     padding: 26px 0; border-bottom: 1px solid var(--line);
+    gap: 16px;
   }
-  .brand { display: inline-flex; align-items: center; gap: 11px; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
   .logo {
     width: 34px; height: 34px; border-radius: 9px; overflow: hidden;
     box-shadow: 0 4px 12px rgba(12, 56, 47, 0.18); flex-shrink: 0;
@@ -55,7 +68,8 @@
     color: var(--sage); background: var(--sage-tint);
     padding: 2px 8px; border-radius: 999px;
   }
-  .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14.5px; color: var(--muted); }
+  .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14.5px; color: var(--muted); flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { transition: color .15s ease; }
   .nav-links a:hover { color: var(--ink); }
 
   /* Hero */
@@ -81,7 +95,7 @@
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     padding: 13px 24px; border-radius: 999px; font-size: 15px; font-weight: 600;
-    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
     cursor: pointer; border: 1px solid transparent;
   }
   .btn-primary {
@@ -101,35 +115,1145 @@
     font-size: 12px; color: var(--muted);
   }
 
-  /* 3-Column Visual Gallery */
-  .gallery {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
-    padding: 8px 0 64px;
+  /* Scroll reveal (defaults to visible unless JS opts in) */
+  html.js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 26px;
-    padding: 20px 20px 24px;
-    box-shadow: 0 12px 32px rgba(28, 25, 23, 0.045);
-    display: flex; flex-direction: column;
+  html.js-reveal .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
-  .phone {
-    width: 100%; background: #23201E; padding: 7px; border-radius: 24px;
-    box-shadow: 0 14px 28px rgba(28, 25, 23, 0.13); margin-bottom: 20px;
+
+  /* =========================================================
+     3-Row Interactive Horizontal Editorial Showcases
+     ========================================================= */
+  .showcase-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 6px 0 64px;
   }
-  .screen {
-    width: 100%; aspect-ratio: 720 / 1280; border-radius: 18px;
-    overflow: hidden; background: #fff; position: relative;
+  .showcase-row {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 36px 40px;
+    box-shadow:
+      0 1px 2px rgba(28, 25, 23, 0.03),
+      0 16px 40px rgba(28, 25, 23, 0.05);
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    gap: 40px;
+    align-items: center;
   }
-  .screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .meta-row { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+  .showcase-row.is-reversed {
+    grid-template-columns: 1.08fr 1fr;
+  }
+  .showcase-row.is-reversed .showcase-stage { order: 1; }
+  .showcase-row.is-reversed .showcase-copy { order: 2; }
+
+  .showcase-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .step-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
   .num {
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 12.5px; font-weight: 700; color: var(--sage);
-    background: var(--sage-tint); padding: 2px 8px; border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--sage);
+    background: var(--sage-tint);
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
   }
   .num.warm { color: var(--terra); background: var(--terra-tint); }
-  .card h2 { font-size: 19.5px; font-weight: 700; letter-spacing: -0.01em; }
-  .card p { font-size: 14.5px; color: var(--muted); line-height: 1.62; }
+
+  .hint-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(28, 25, 23, 0.045);
+    padding: 3px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(28, 25, 23, 0.06);
+  }
+  .hint-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--sage);
+    flex-shrink: 0;
+  }
+  .hint-dot.warm { background: var(--terra); }
+  .showcase-row.is-auto .hint-dot {
+    animation: gentlePulse 1.9s ease-in-out infinite;
+  }
+  @keyframes gentlePulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: 0.45; }
+  }
+
+  .auto-resume {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--subtle);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: 6px;
+    display: none;
+    transition: color .15s ease, background .15s ease;
+  }
+  .auto-resume:hover {
+    color: var(--ink);
+    background: rgba(28, 25, 23, 0.05);
+  }
+  .showcase-row.is-manual .auto-resume {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .showcase-copy h2 {
+    font-size: clamp(24px, 2.7vw, 31px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .showcase-desc {
+    font-size: 15.5px;
+    color: var(--muted);
+    line-height: 1.66;
+    max-width: 420px;
+    margin-bottom: 24px;
+  }
+
+  /* Tactile Outside Controls */
+  .demo-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 400px;
+  }
+  .control-caption {
+    font-size: 12.5px;
+    color: var(--subtle);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Row 01 segmented control */
+  .seg-bar {
+    display: inline-flex;
+    align-items: center;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .15s ease;
+    white-space: nowrap;
+  }
+  .seg-btn:hover { color: var(--ink); }
+  .seg-btn.is-active {
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(28, 25, 23, 0.09), 0 0 0 1px rgba(28, 25, 23, 0.05);
+  }
+  .seg-btn.is-active[data-mode="bilingual"] {
+    background: var(--pl-purple);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(107, 43, 121, 0.25);
+  }
+
+  /* Row 02 action buttons */
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .tactile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform .15s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+  }
+  .tactile-btn:active { transform: scale(0.98); }
+  .tactile-terra {
+    background: var(--terra);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(166, 82, 54, 0.22);
+  }
+  .tactile-terra:hover { background: #93462C; transform: translateY(-1px); }
+  .tactile-terra.is-done {
+    background: var(--sage);
+    box-shadow: 0 8px 20px rgba(61, 94, 81, 0.22);
+  }
+  .tactile-terra.is-done:hover { background: #335045; }
+  .tactile-soft {
+    background: var(--paper);
+    color: var(--muted);
+    border-color: var(--line);
+  }
+  .tactile-soft:hover {
+    color: var(--ink);
+    border-color: rgba(28, 25, 23, 0.22);
+  }
+
+  /* Row 03 outside toggle card */
+  .ab-control-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    max-width: 340px;
+    padding: 11px 16px;
+    border-radius: 16px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color .2s ease, background .2s ease, transform .15s ease, box-shadow .2s ease;
+  }
+  .ab-control-btn:hover {
+    border-color: rgba(28, 25, 23, 0.2);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(28, 25, 23, 0.05);
+  }
+  .ab-control-btn.is-on {
+    background: rgba(61, 94, 81, 0.07);
+    border-color: rgba(61, 94, 81, 0.24);
+  }
+  .ab-control-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .ab-control-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(28, 25, 23, 0.07);
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: background .25s ease, color .25s ease;
+  }
+  .ab-control-btn.is-on .ab-control-icon {
+    background: var(--sage);
+    color: #fff;
+  }
+  .ab-control-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .ab-control-sub {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  /* =========================================================
+     Simulated ParaLeaf Mini Phone Viewport
+     ========================================================= */
+  .showcase-stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+  }
+  .phone-frame {
+    width: 100%;
+    max-width: 410px;
+    height: 424px;
+    background: linear-gradient(160deg, #2C2926 0%, #1C1A18 100%);
+    padding: 8px;
+    border-radius: 30px;
+    box-shadow:
+      0 22px 48px rgba(28, 25, 23, 0.14),
+      0 4px 14px rgba(28, 25, 23, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    position: relative;
+  }
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #FFFFFF;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+    color: #1C1917;
+  }
+
+  /* Hairline auto-play progress indicator inside screen top */
+  .auto-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 20;
+    pointer-events: none;
+    background: rgba(28, 25, 23, 0.04);
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+  .showcase-row.is-auto .auto-progress {
+    opacity: 1;
+  }
+  .auto-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--pl-purple), var(--sage));
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  /* Subtle top browser chrome inside phone */
+  .phone-chrome {
+    height: 30px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FAF9F6;
+    border-bottom: 1px solid rgba(28, 25, 23, 0.06);
+    flex-shrink: 0;
+    font-size: 11px;
+    color: #8C857B;
+    user-select: none;
+  }
+  .phone-url {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 10.5px;
+    color: #777168;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .phone-time {
+    font-weight: 600;
+    font-size: 10.5px;
+    color: #5C5750;
+    letter-spacing: 0.02em;
+  }
+
+  /* Shared smooth grid-row collapse primitive */
+  .collapse-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.32s ease;
+  }
+  .collapse-grid > .collapse-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .collapse-grid.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  /* ---------------------------------------------------------
+     Row 01: Bilingual Reading Demo
+     --------------------------------------------------------- */
+  .bilingual-body {
+    flex: 1;
+    padding: 15px 18px 10px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    background: #FFFFFF;
+  }
+  .bilingual-body::-webkit-scrollbar { display: none; }
+
+  .prose-head { margin-bottom: 12px; }
+  .prose-h2-en {
+    font-family: Georgia, "Times New Roman", "Songti SC", serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.28;
+    color: #1C1917;
+    letter-spacing: -0.01em;
+    padding-bottom: 2px;
+  }
+  /* ParaLeaf exact H2 translation styling: soft borderless rounded tint, NO left bar */
+  .prose-h2-zh-box {
+    padding-top: 6px;
+  }
+  .prose-h2-zh {
+    display: block;
+    background: rgba(28, 25, 23, 0.045);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #2B2824;
+    line-height: 1.4;
+  }
+
+  .prose-para {
+    margin-bottom: 12px;
+  }
+  .prose-para:last-child { margin-bottom: 0; }
+  .prose-en {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12.8px;
+    line-height: 1.52;
+    color: #23201D;
+  }
+  /* ParaLeaf exact body translation styling: clean standalone newline, color #55524D, NO box, NO left border */
+  .prose-zh {
+    font-size: 12.6px;
+    line-height: 1.58;
+    color: #55524D;
+    padding-top: 4px;
+  }
+
+  /* Mode transitions + stagger delays for viewport-first reveal */
+  #demo1Screen[data-mode="orig"] .b-orig {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-delay: 0ms;
+  }
+  #demo1Screen[data-mode="orig"] .b-trans {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition-delay: 0ms;
+  }
+
+  #demo1Screen[data-mode="bilingual"] .b-orig {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-delay: 0ms;
+  }
+  #demo1Screen[data-mode="bilingual"] .b-trans {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  #demo1Screen[data-mode="bilingual"] .b-trans.stagger-0 { transition-delay: 0ms; }
+  #demo1Screen[data-mode="bilingual"] .b-trans.stagger-1 { transition-delay: 110ms; }
+  #demo1Screen[data-mode="bilingual"] .b-trans.stagger-2 { transition-delay: 220ms; }
+
+  #demo1Screen[data-mode="only"] .b-orig {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition-delay: 0ms;
+  }
+  #demo1Screen[data-mode="only"] .b-trans {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-delay: 0ms;
+  }
+  #demo1Screen[data-mode="only"] .prose-h2-zh-box { padding-top: 0; }
+  #demo1Screen[data-mode="only"] .prose-zh { padding-top: 0; color: #2B2824; font-size: 13.2px; }
+
+  /* ParaLeaf 36dp lightweight translation strip (only visible when translated) */
+  .pl-subbar-wrap {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+  }
+  .pl-subbar-wrap > .collapse-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+  #demo1Screen[data-mode="bilingual"] .pl-subbar-wrap,
+  #demo1Screen[data-mode="only"] .pl-subbar-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .pl-subbar {
+    height: 36px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(250, 248, 244, 0.96);
+    border-top: 1px solid rgba(28, 25, 23, 0.07);
+    font-size: 11.5px;
+  }
+  .pl-engine-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #6C665E;
+    font-weight: 600;
+  }
+  .pl-engine-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--sage);
+  }
+  .pl-only-pill {
+    border: 1px solid rgba(28, 25, 23, 0.12);
+    background: #FFFFFF;
+    color: #4D4842;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .pl-only-pill:hover {
+    border-color: rgba(107, 43, 121, 0.35);
+    color: var(--pl-purple);
+  }
+  .pl-only-pill.is-active {
+    background: var(--pl-purple-tint);
+    border-color: rgba(107, 43, 121, 0.3);
+    color: var(--pl-purple);
+  }
+
+  /* ParaLeaf 52dp bottom bar */
+  .pl-bottombar {
+    height: 52px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(28, 25, 23, 0.08);
+    flex-shrink: 0;
+  }
+  .pl-bar-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: #8C857B;
+  }
+  .pl-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--pl-purple-tint);
+    color: var(--pl-purple);
+    transition: background .22s ease, color .22s ease, box-shadow .22s ease, transform .15s ease;
+  }
+  .pl-pill-btn:hover {
+    background: var(--pl-purple-tint-strong);
+  }
+  .pl-pill-btn:active { transform: scale(0.96); }
+  .pl-pill-btn.is-solid {
+    background: var(--pl-purple);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(107, 43, 121, 0.28);
+  }
+  .pl-pill-btn.is-solid:hover {
+    background: var(--pl-purple-dark);
+  }
+
+  /* ---------------------------------------------------------
+     Row 02: Custom Glossary Demo
+     --------------------------------------------------------- */
+  .glossary-body {
+    flex: 1;
+    padding: 14px 16px 12px;
+    overflow: hidden;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+  }
+  .mini-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: #8C857B;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+  }
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 9px;
+    background: #F6F4EF;
+    border: 1px solid rgba(28, 25, 23, 0.07);
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+  .tag-en {
+    color: #3D3935;
+    font-weight: 600;
+  }
+  .tag-zh {
+    color: #777168;
+    font-weight: 500;
+  }
+
+  /* Interactive awkward tag chip */
+  .tag-chip.is-target {
+    cursor: pointer;
+    background: rgba(166, 82, 54, 0.09);
+    border-color: rgba(166, 82, 54, 0.34);
+    position: relative;
+    transition: background .25s ease, border-color .25s ease, transform .15s ease, box-shadow .25s ease;
+  }
+  .tag-chip.is-target:hover {
+    background: rgba(166, 82, 54, 0.14);
+    transform: translateY(-1px);
+  }
+  .tag-chip.is-target .tag-zh {
+    color: var(--terra);
+    font-weight: 700;
+  }
+  .tag-pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--terra);
+    box-shadow: 0 0 0 0 rgba(166, 82, 54, 0.45);
+    animation: terraRing 1.9s ease-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes terraRing {
+    0% { box-shadow: 0 0 0 0 rgba(166, 82, 54, 0.45); }
+    70% { box-shadow: 0 0 0 6px rgba(166, 82, 54, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(166, 82, 54, 0); }
+  }
+
+  /* Applied (fixed) state */
+  .tag-chip.is-target.is-fixed {
+    background: rgba(61, 94, 81, 0.10);
+    border-color: rgba(61, 94, 81, 0.34);
+  }
+  .tag-chip.is-target.is-fixed .tag-zh {
+    color: var(--sage);
+  }
+  .tag-chip.is-target.is-fixed .tag-pulse {
+    background: var(--sage);
+    animation: none;
+    box-shadow: none;
+  }
+
+  .glossary-divider {
+    height: 1px;
+    background: rgba(28, 25, 23, 0.07);
+    margin: 13px 0;
+  }
+  .glossary-excerpt .prose-en {
+    font-size: 12.6px;
+    line-height: 1.54;
+    margin-bottom: 5px;
+  }
+  .glossary-excerpt .prose-zh {
+    font-size: 12.6px;
+    line-height: 1.62;
+    color: #55524D;
+    padding-top: 0;
+  }
+  .term-inline {
+    display: inline-block;
+    padding: 0 5px;
+    border-radius: 5px;
+    background: rgba(166, 82, 54, 0.12);
+    color: var(--terra);
+    font-weight: 700;
+    transition: background .25s ease, color .25s ease;
+  }
+  .term-inline.is-fixed {
+    background: rgba(61, 94, 81, 0.13);
+    color: var(--sage);
+  }
+
+  .flash-sage {
+    animation: sageFlash 0.85s ease;
+  }
+  @keyframes sageFlash {
+    0% { box-shadow: 0 0 0 0 rgba(61, 94, 81, 0.45); transform: scale(1.04); }
+    45% { box-shadow: 0 0 0 7px rgba(61, 94, 81, 0); transform: scale(1); }
+    100% { box-shadow: 0 0 0 0 rgba(61, 94, 81, 0); transform: scale(1); }
+  }
+
+  /* In-phone Toast (floats cleanly above the bottom bar in open whitespace) */
+  .pl-toast {
+    position: absolute;
+    left: 50%;
+    bottom: 58px;
+    transform: translate(-50%, 8px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9;
+    background: rgba(28, 25, 23, 0.90);
+    color: #FCFBF8;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 8px 20px rgba(28, 25, 23, 0.22);
+    transition: opacity .26s ease, transform .28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pl-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  .pl-toast-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #6DD3B2;
+  }
+
+  /* Frosted-Glass Bottom Sheet (strictly clipped inside .phone-screen) */
+  .pl-sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 25, 23, 0.26);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 12;
+    transition: opacity .28s ease;
+  }
+  .pl-sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 13;
+    background: rgba(252, 251, 248, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(28, 25, 23, 0.1);
+    border-radius: 20px 20px 0 0;
+    padding: 10px 18px 18px;
+    box-shadow: 0 -14px 36px rgba(28, 25, 23, 0.18);
+    transform: translateY(106%);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #demo2Screen.is-sheet-open .pl-sheet-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #demo2Screen.is-sheet-open .pl-sheet {
+    transform: translateY(0);
+  }
+  .sheet-handle {
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(28, 25, 23, 0.16);
+    margin: 0 auto 10px;
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .sheet-head h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .sheet-close {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(28, 25, 23, 0.1);
+    background: rgba(28, 25, 23, 0.04);
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sheet-field {
+    margin-bottom: 10px;
+  }
+  .sheet-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .sheet-readonly {
+    width: 100%;
+    padding: 7px 11px;
+    border-radius: 10px;
+    background: rgba(28, 25, 23, 0.05);
+    border: 1px solid rgba(28, 25, 23, 0.07);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #4D4842;
+  }
+  .sheet-input {
+    width: 100%;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1.5px solid rgba(107, 43, 121, 0.38);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  .sheet-input:focus {
+    border-color: var(--pl-purple);
+    box-shadow: 0 0 0 3px rgba(107, 43, 121, 0.14);
+  }
+  .sheet-submit {
+    width: 100%;
+    margin-top: 4px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 11px;
+    background: var(--pl-purple);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(107, 43, 121, 0.26);
+    transition: background .18s ease, transform .15s ease;
+  }
+  .sheet-submit:hover { background: var(--pl-purple-dark); }
+  .sheet-submit:active { transform: scale(0.98); }
+
+  /* ---------------------------------------------------------
+     Row 03: AdBlock Toggle Demo
+     --------------------------------------------------------- */
+  .ab-topbar {
+    height: 46px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(250, 248, 244, 0.96);
+    border-bottom: 1px solid rgba(28, 25, 23, 0.08);
+    flex-shrink: 0;
+  }
+  .ab-top-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 0;
+  }
+  .ab-top-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .ab-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(28, 25, 23, 0.06);
+    color: var(--muted);
+    transition: background .25s ease, color .25s ease, transform .25s ease;
+    font-variant-numeric: tabular-nums;
+  }
+  .ab-badge.is-active {
+    background: var(--sage-tint);
+    color: var(--sage);
+  }
+  .ab-badge.is-pop {
+    animation: badgePop .36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes badgePop {
+    0% { transform: scale(0.92); }
+    55% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  /* Authentic iOS Toggle Switch */
+  .ios-switch {
+    position: relative;
+    width: 40px;
+    height: 24px;
+    border-radius: 999px;
+    border: none;
+    background: #D5CFC5;
+    cursor: pointer;
+    padding: 2px;
+    transition: background .24s ease;
+    flex-shrink: 0;
+  }
+  .ios-switch[aria-checked="true"] {
+    background: var(--sage);
+  }
+  .ios-thumb {
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    box-shadow: 0 2px 5px rgba(28, 25, 23, 0.22);
+    transform: translateX(0);
+    transition: transform .26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ios-switch[aria-checked="true"] .ios-thumb {
+    transform: translateX(16px);
+  }
+
+  .ab-viewport {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+  }
+  .ab-content {
+    flex: 1;
+    padding: 10px 15px 14px;
+    overflow: hidden;
+  }
+
+  /* Mock ads (collapsed cleanly when AdBlock ON) */
+  .ad-slot {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.28s ease,
+      transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ad-slot > .ad-slot-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+  #demo3Screen.is-clean .ad-slot {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  /* Ad 1: Top flashing promo strip */
+  .mock-ad-top {
+    margin-bottom: 10px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #E85D3F 0%, #F2992E 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(232, 93, 63, 0.25);
+  }
+  .mock-ad-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.22);
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .mock-ad-cta {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #FFF6DC;
+    color: #C43D1D;
+    flex-shrink: 0;
+  }
+
+  /* Clean Editorial Article & SVG Illustration */
+  .ab-article-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .ab-article-title-en {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1C1917;
+  }
+  .ab-article-title-zh {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .ab-illus {
+    width: 100%;
+    height: 78px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(28, 25, 23, 0.07);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .ab-para {
+    margin-bottom: 10px;
+  }
+  .ab-para:last-child { margin-bottom: 0; }
+  .ab-para .prose-en { font-size: 11.8px; line-height: 1.46; }
+  .ab-para .prose-zh { font-size: 11.8px; line-height: 1.5; padding-top: 2px; }
+
+  /* Ad 2: Mid-page intrusive card */
+  .mock-ad-mid {
+    margin: 8px 0 10px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FFF3D4 0%, #FFE0B8 100%);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mock-ad-mid-text {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #8A2C0F;
+    line-height: 1.3;
+  }
+  .mock-ad-mid-sub {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    color: #A44A23;
+  }
+  .mock-ad-mid-btn {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: #D9531E;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  /* Ad 3: Sticky bottom floating banner covering prose when AdBlock OFF */
+  .mock-ad-sticky {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 6;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: linear-gradient(95deg, #B8336A 0%, #D9534F 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 10px 26px rgba(184, 51, 106, 0.34);
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    transition:
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.28s ease;
+  }
+  #demo3Screen.is-clean .mock-ad-sticky {
+    transform: translateY(135%) scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .mock-ad-sticky-text {
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mock-ad-sticky-btn {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #B8336A;
+    flex-shrink: 0;
+  }
 
   /* Engines & Philosophy Section */
   .section { padding: 48px 0; border-top: 1px solid var(--line); }
@@ -177,7 +1301,8 @@
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    width: 100%; max-width: 390px; background: var(--card);
+    width: 100%; max-width: 390px; max-height: 90vh; overflow-y: auto;
+    background: var(--card);
     border: 1px solid var(--line); border-radius: 26px; padding: 24px 24px 22px;
     box-shadow: 0 24px 60px rgba(28, 25, 23, 0.25); text-align: center;
   }
@@ -206,11 +1331,24 @@
   .foot-links a:hover { color: var(--ink); }
   .disclaimer { margin-top: 6px; font-size: 12.5px; color: var(--subtle); }
 
+  /* Responsive */
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; padding: 42px 0 36px; gap: 26px; }
     .cta-box, .cta-row, .meta-line { align-items: flex-start; justify-content: flex-start; text-align: left; }
-    .gallery { grid-template-columns: 1fr; gap: 20px; }
     .engine-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .showcase-row,
+    .showcase-row.is-reversed {
+      grid-template-columns: 1fr;
+      gap: 26px;
+      padding: 26px 22px;
+      border-radius: 24px;
+    }
+    .showcase-row.is-reversed .showcase-copy { order: 1; }
+    .showcase-row.is-reversed .showcase-stage { order: 2; }
+    .showcase-desc { max-width: none; margin-bottom: 18px; }
+    .demo-controls { max-width: none; }
   }
   @media (max-width: 540px) {
     .wrap { padding: 0 18px; }
@@ -219,6 +1357,41 @@
     .support { padding: 24px 22px; }
     .cta-row, .support-actions { width: 100%; }
     .btn { flex: 1 1 auto; }
+    .showcase-row,
+    .showcase-row.is-reversed { padding: 22px 16px; gap: 22px; }
+    .phone-frame { height: 426px; padding: 7px; border-radius: 26px; }
+    .phone-screen { border-radius: 20px; }
+    .bilingual-body { padding: 11px 14px 8px; }
+    .prose-head { margin-bottom: 9px; }
+    .prose-h2-en { font-size: 16px; }
+    .prose-h2-zh { font-size: 13.5px; padding: 5px 10px; }
+    .prose-para { margin-bottom: 9px; }
+    .prose-en { font-size: 11.8px; line-height: 1.44; }
+    .prose-zh { font-size: 11.8px; line-height: 1.48; padding-top: 3px; }
+    .glossary-body { padding: 11px 13px 10px; }
+    .tag-cloud { gap: 5px; }
+    .tag-chip { padding: 4px 7px; font-size: 10.6px; border-radius: 8px; }
+    .glossary-divider { margin: 9px 0; }
+    .glossary-excerpt .prose-en { font-size: 11.6px; line-height: 1.48; margin-bottom: 4px; }
+    .glossary-excerpt .prose-zh { font-size: 11.6px; line-height: 1.54; }
+    .seg-bar { width: 100%; justify-content: space-between; }
+    .seg-btn { flex: 1; padding: 8px 10px; font-size: 13px; text-align: center; }
+    .ab-control-btn { max-width: none; }
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+    }
+    html.js-reveal .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 </style>
 </head>
@@ -227,7 +1400,7 @@
   <nav>
     <a class="brand" href="/">
       <span class="logo">
-        <svg viewBox="0 0 256 256" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 256 256" width="34" height="34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <linearGradient id="bg" x1="24" y1="16" x2="232" y2="244" gradientUnits="userSpaceOnUse">
               <stop offset="0" stop-color="#22866C"/><stop offset="1" stop-color="#0C382F"/>
@@ -273,27 +1446,337 @@
     </div>
   </header>
 
-  <section id="features" class="gallery">
-    <article class="card">
-      <div class="phone"><div class="screen"><img src="/assets/screen-bilingual.png" alt="ParaLeaf 双语对照阅读演示" loading="lazy"></div></div>
-      <div class="meta-row"><span class="num">01</span><h2>双语对照阅读</h2></div>
-      <p>视口优先并发翻译，界面清爽无水印；自动展开被裁切的标题与简介，可随时一键切换「仅看译文」或「原文」。</p>
+  <section id="features" class="showcase-list" aria-label="核心功能交互演示">
+    <!-- ==================== ROW 01: BILINGUAL READING ==================== -->
+    <article class="showcase-row reveal" id="rowBilingual">
+      <div class="showcase-copy">
+        <div class="step-meta">
+          <span class="num">01</span>
+          <span class="hint-pill"><span class="hint-dot" aria-hidden="true"></span><span id="demo1Status">点一下试试</span></span>
+          <button type="button" class="auto-resume" id="demo1Resume">恢复自动演示</button>
+        </div>
+        <h2>点一下，中英双语上下对照</h2>
+        <p class="showcase-desc">译文顺着视口逐段自然浮现，没有杂乱水印和灰框。机翻别扭时扫一眼原文，也能一键切到「仅看译文」。</p>
+        <div class="demo-controls">
+          <div class="seg-bar" role="group" aria-label="切换阅读模式">
+            <button type="button" class="seg-btn" data-mode="orig">纯原文</button>
+            <button type="button" class="seg-btn is-active" data-mode="bilingual">双语对照</button>
+            <button type="button" class="seg-btn" data-mode="only">仅看译文</button>
+          </div>
+          <span class="control-caption">也可以直接点手机底部的「翻译 / 仅看译文」试试</span>
+        </div>
+      </div>
+
+      <div class="showcase-stage">
+        <div class="phone-frame">
+          <div class="phone-screen" id="demo1Screen" data-mode="bilingual">
+            <div class="auto-progress" aria-hidden="true"><div class="auto-progress-fill" id="demo1Progress"></div></div>
+            <div class="phone-chrome">
+              <span class="phone-time">9:41</span>
+              <span class="phone-url">
+                <svg width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2m-7 0h8a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                harbor-notes.org/lighthouse
+              </span>
+              <span>5G</span>
+            </div>
+
+            <div class="bilingual-body">
+              <div class="prose-head">
+                <div class="collapse-grid b-orig">
+                  <div class="collapse-inner">
+                    <h3 class="prose-h2-en">The Quiet Lighthouse</h3>
+                  </div>
+                </div>
+                <div class="collapse-grid b-trans stagger-0">
+                  <div class="collapse-inner">
+                    <div class="prose-h2-zh-box">
+                      <span class="prose-h2-zh">静谧灯塔</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="prose-para">
+                <div class="collapse-grid b-orig">
+                  <div class="collapse-inner">
+                    <p class="prose-en">At dusk, the harbor lantern lit up before the first tide reached the stone pier.</p>
+                  </div>
+                </div>
+                <div class="collapse-grid b-trans stagger-1">
+                  <div class="collapse-inner">
+                    <p class="prose-zh">黄昏时分，在第一道潮水漫上石堤之前，港口的灯塔便亮了起来。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="prose-para">
+                <div class="collapse-grid b-orig">
+                  <div class="collapse-inner">
+                    <p class="prose-en">The keeper poured warm tea and opened his weathered logbook by the glass window.</p>
+                  </div>
+                </div>
+                <div class="collapse-grid b-trans stagger-2">
+                  <div class="collapse-inner">
+                    <p class="prose-zh">守塔人倒上一杯热茶，在玻璃窗边翻开了那本饱经海风的航海日志。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 36dp lightweight strip: visible only when translated -->
+            <div class="pl-subbar-wrap">
+              <div class="collapse-inner">
+                <div class="pl-subbar">
+                  <span class="pl-engine-badge"><span class="pl-engine-dot" aria-hidden="true"></span>Google</span>
+                  <button type="button" class="pl-only-pill" id="demo1OnlyBtn">仅看译文</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 52dp ParaLeaf bottom bar -->
+            <div class="pl-bottombar">
+              <div class="pl-bar-icons" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M12.5 5 7.5 10l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" opacity="0.45"><path d="M7.5 5 12.5 10l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <button type="button" class="pl-pill-btn is-solid" id="demo1TranslateBtn">
+                <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h8M7 3v2m0 0c0 3.5-1.8 6.4-4 8m1.6-5.2c.9 1.9 2.3 3.6 4.1 4.8M11 16l3-8 3 8m-5.1-2.5h4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span id="demo1TranslateLabel">原文</span>
+              </button>
+              <div class="pl-bar-icons" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="5" cy="10" r="1.4" fill="currentColor"/><circle cx="10" cy="10" r="1.4" fill="currentColor"/><circle cx="15" cy="10" r="1.4" fill="currentColor"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </article>
 
-    <article class="card">
-      <div class="phone"><div class="screen"><img src="/assets/screen-glossary.png" alt="ParaLeaf 长按自定义译名演示" loading="lazy"></div></div>
-      <div class="meta-row"><span class="num warm">02</span><h2>长按自己改译名</h2></div>
-      <p>遇到「佳能重写」这类翻车标签或人名，长按选中填上你顺眼的译法，保存后整站自动按你的词表生效。</p>
+    <!-- ==================== ROW 02: CUSTOM GLOSSARY ==================== -->
+    <article class="showcase-row is-reversed reveal" id="rowGlossary">
+      <div class="showcase-copy">
+        <div class="step-meta">
+          <span class="num warm">02</span>
+          <span class="hint-pill"><span class="hint-dot warm" aria-hidden="true"></span><span id="demo2Status">可交互演示</span></span>
+          <button type="button" class="auto-resume" id="demo2Resume">恢复自动演示</button>
+        </div>
+        <h2>翻车译名，长按 3 秒自己改</h2>
+        <p class="showcase-desc">遇到把「Canon Rewrite」翻成「佳能重写」这类出戏机翻，点选填上顺眼的译法，保存后标签和正文整站一起变对。</p>
+        <div class="demo-controls">
+          <div class="action-row">
+            <button type="button" class="tactile-btn tactile-terra" id="demo2CtaBtn">点我修改「佳能重写」</button>
+            <button type="button" class="tactile-btn tactile-soft" id="demo2ResetBtn">还原看看</button>
+          </div>
+          <span class="control-caption">也可以直接点手机里高亮的「佳能重写」，输入任意词试试</span>
+        </div>
+      </div>
+
+      <div class="showcase-stage">
+        <div class="phone-frame">
+          <div class="phone-screen" id="demo2Screen">
+            <div class="auto-progress" aria-hidden="true"><div class="auto-progress-fill" id="demo2Progress"></div></div>
+            <div class="phone-chrome">
+              <span class="phone-time">9:41</span>
+              <span class="phone-url">
+                <svg width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2m-7 0h8a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                archive-read.org/works/402
+              </span>
+              <span>5G</span>
+            </div>
+
+            <div class="glossary-body">
+              <div class="mini-label">Tags · 作品标签</div>
+              <div class="tag-cloud">
+                <span class="tag-chip"><span class="tag-en">Slow Burn</span><span class="tag-zh">慢热</span></span>
+                <span class="tag-chip"><span class="tag-en">Found Family</span><span class="tag-zh">羁绊家人</span></span>
+                <button type="button" class="tag-chip is-target" id="demo2TagBtn" aria-label="点击修改 Canon Rewrite 的中文译名">
+                  <span class="tag-pulse" aria-hidden="true"></span>
+                  <span class="tag-en">Canon Rewrite</span>
+                  <span class="tag-zh" id="demo2TagZh">佳能重写</span>
+                </button>
+                <span class="tag-chip"><span class="tag-en">Alternate Universe</span><span class="tag-zh">平行宇宙</span></span>
+                <span class="tag-chip"><span class="tag-en">Post-Canon</span><span class="tag-zh">原作结局后</span></span>
+                <span class="tag-chip"><span class="tag-en">Happy Ending</span><span class="tag-zh">圆满结局</span></span>
+              </div>
+
+              <div class="glossary-divider"></div>
+
+              <div class="glossary-excerpt">
+                <div class="mini-label">Summary · 简介</div>
+                <p class="prose-en">This gentle <strong>Canon Rewrite</strong> follows two harbor keepers rebuilding an old coastal station after winter.</p>
+                <p class="prose-zh">这篇温柔的 <mark class="term-inline" id="demo2BodyZh">佳能重写</mark> 讲述了两位守塔人在冬日之后共同修复旧海滨站的故事。</p>
+              </div>
+            </div>
+
+            <!-- In-phone toast -->
+            <div class="pl-toast" id="demo2Toast" role="status" aria-live="polite">
+              <span class="pl-toast-dot" aria-hidden="true"></span>
+              <span>已加入词表 · 全站生效</span>
+            </div>
+
+            <!-- Minimal ParaLeaf bottom bar -->
+            <div class="pl-bottombar" style="height: 46px;">
+              <div class="pl-bar-icons" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M12.5 5 7.5 10l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="pl-pill-btn is-solid" style="padding: 5px 14px; font-size: 12px; pointer-events: none;">原文</span>
+              <div class="pl-bar-icons" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="5" cy="10" r="1.4" fill="currentColor"/><circle cx="10" cy="10" r="1.4" fill="currentColor"/><circle cx="15" cy="10" r="1.4" fill="currentColor"/></svg>
+              </div>
+            </div>
+
+            <!-- Frosted-Glass Bottom Sheet (clipped inside phone screen) -->
+            <div class="pl-sheet-backdrop" id="demo2Backdrop"></div>
+            <div class="pl-sheet" role="dialog" aria-label="添加到词表">
+              <div class="sheet-handle" aria-hidden="true"></div>
+              <div class="sheet-head">
+                <h3>添加到词表</h3>
+                <button type="button" class="sheet-close" id="demo2SheetClose" aria-label="关闭词表弹窗">×</button>
+              </div>
+              <div class="sheet-field">
+                <span class="sheet-label">原文词条</span>
+                <div class="sheet-readonly">Canon Rewrite</div>
+              </div>
+              <div class="sheet-field">
+                <label class="sheet-label" for="demo2Input">自定义译名（可直接编辑）</label>
+                <input type="text" class="sheet-input" id="demo2Input" value="原作改写" maxlength="16" autocomplete="off" placeholder="例如：原作改写 / 正史改写">
+              </div>
+              <button type="button" class="sheet-submit" id="demo2SaveBtn">保存并全站生效</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </article>
 
-    <article class="card">
-      <div class="phone"><div class="screen"><img src="/assets/screen-adblock.png" alt="ParaLeaf 默认屏蔽广告演示" loading="lazy"></div></div>
-      <div class="meta-row"><span class="num">03</span><h2>默认屏蔽广告</h2></div>
-      <p>内置轻量网络层与悬浮横幅清理，自动挡掉干扰弹窗且不误伤正文插图，菜单内可随时一键开关。</p>
+    <!-- ==================== ROW 03: ADBLOCK TOGGLE ==================== -->
+    <article class="showcase-row reveal" id="rowAdblock">
+      <div class="showcase-copy">
+        <div class="step-meta">
+          <span class="num">03</span>
+          <span class="hint-pill"><span class="hint-dot" aria-hidden="true"></span><span id="demo3Status">点一下试试</span></span>
+          <button type="button" class="auto-resume" id="demo3Resume">恢复自动演示</button>
+        </div>
+        <h2>广告与弹窗，默认自动清零</h2>
+        <p class="showcase-desc">顶部引流条、文中页游卡片和挡字悬浮横幅一并清理，同时保留正文插图不误伤，菜单里随时一键开关。</p>
+        <div class="demo-controls">
+          <button type="button" class="ab-control-btn is-on" id="demo3OutToggle" role="switch" aria-checked="true">
+            <span class="ab-control-left">
+              <span class="ab-control-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M10 2.5 16.5 5v4.6c0 4-2.7 6.9-6.5 8-3.8-1.1-6.5-4-6.5-8V5L10 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m7.3 10.2 1.8 1.8 3.7-3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>
+                <span class="ab-control-title" id="demo3OutTitle">关闭广告拦截</span>
+                <span class="ab-control-sub" id="demo3OutSub">当前已开启 · 已拦截 3 处干扰</span>
+              </span>
+            </span>
+            <span class="ios-switch" id="demo3OutSwitchVisual" aria-checked="true" aria-hidden="true"><span class="ios-thumb"></span></span>
+          </button>
+          <span class="control-caption">也可以直接拨动手机顶部的「拦截广告与弹窗」开关</span>
+        </div>
+      </div>
+
+      <div class="showcase-stage">
+        <div class="phone-frame">
+          <div class="phone-screen is-clean" id="demo3Screen">
+            <div class="auto-progress" aria-hidden="true"><div class="auto-progress-fill" id="demo3Progress"></div></div>
+
+            <!-- Phone top mini control strip with authentic iOS toggle -->
+            <div class="ab-topbar">
+              <span class="ab-top-left">
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 16.5 5v4.6c0 4-2.7 6.9-6.5 8-3.8-1.1-6.5-4-6.5-8V5L10 2.5Z" stroke="#3D5E51" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <span>拦截广告与弹窗</span>
+              </span>
+              <span class="ab-top-right">
+                <span class="ab-badge is-active" id="demo3Badge">已拦 <span id="demo3Count">3</span></span>
+                <button type="button" class="ios-switch" id="demo3PhoneSwitch" role="switch" aria-checked="true" aria-label="拦截广告与弹窗开关">
+                  <span class="ios-thumb"></span>
+                </button>
+              </span>
+            </div>
+
+            <div class="ab-viewport">
+              <div class="ab-content">
+                <!-- Ad Block 1: Top promo strip -->
+                <div class="ad-slot" aria-hidden="true">
+                  <div class="ad-slot-inner">
+                    <div class="mock-ad-top">
+                      <span><span class="mock-ad-tag">广告</span> 限时领券 · 立即下载 App</span>
+                      <span class="mock-ad-cta">立即领</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Clean Bilingual Article + Inline SVG Illustration -->
+                <div class="ab-article-head">
+                  <span class="ab-article-title-en">Morning Fog at the Pier</span>
+                  <span class="ab-article-title-zh">码头晨雾</span>
+                </div>
+
+                <svg class="ab-illus" viewBox="0 0 360 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="海滨灯塔与海浪插画">
+                  <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ECE7DB"/>
+                      <stop offset="100%" stop-color="#F7F4EC"/>
+                    </linearGradient>
+                    <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#DDE7E2"/>
+                      <stop offset="100%" stop-color="#C9DBD3"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="360" height="88" fill="url(#skyGrad)"/>
+                  <circle cx="96" cy="30" r="13" fill="#E9C7A8" opacity="0.72"/>
+                  <path d="M0 58 Q90 50 180 57 T360 55 L360 88 L0 88 Z" fill="url(#seaGrad)"/>
+                  <path d="M22 68 Q62 63 102 68 T182 68 T262 67 T340 68" fill="none" stroke="#3D5E51" stroke-opacity="0.32" stroke-width="1.4" stroke-linecap="round"/>
+                  <path d="M54 78 Q104 73 154 78 T254 77 T324 78" fill="none" stroke="#3D5E51" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round"/>
+                  <!-- Minimal coastal pier & lighthouse -->
+                  <path d="M222 57 L324 57 L332 63 L216 63 Z" fill="#8C857B" opacity="0.45"/>
+                  <path d="M266 57 L270 26 L282 26 L286 57 Z" fill="#FCFBF8" stroke="#3D5E51" stroke-width="1.4"/>
+                  <rect x="268" y="36" width="16" height="5" fill="#A65236" opacity="0.82"/>
+                  <rect x="270" y="20" width="12" height="6" rx="1.5" fill="#F2D3A0" stroke="#3D5E51" stroke-width="1.3"/>
+                  <path d="M268 20 L276 13 L284 20 Z" fill="#3D5E51"/>
+                  <path d="M254 22 L220 14 M254 25 L224 27" stroke="#A65236" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+
+                <div class="ab-para">
+                  <p class="prose-en">Salt mist drifted past the wooden pilings while fishing boats rested quietly in the cove.</p>
+                  <p class="prose-zh">咸湿的海雾掠过木桩，渔船静静停泊在海湾里。</p>
+                </div>
+
+                <!-- Ad Block 2: Mid-page intrusive card -->
+                <div class="ad-slot" aria-hidden="true">
+                  <div class="ad-slot-inner">
+                    <div class="mock-ad-mid">
+                      <div>
+                        <div class="mock-ad-mid-text">🔥 热门页游 · 999级一秒满装</div>
+                        <span class="mock-ad-mid-sub">无需下载 · 点开即玩</span>
+                      </div>
+                      <span class="mock-ad-mid-btn">去试玩</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ab-para">
+                  <p class="prose-en">By sunrise, the fog lifted cleanly, revealing a bright horizon across the quiet bay.</p>
+                  <p class="prose-zh">日出时分，晨雾悄然散去，平静的海湾尽头露出一片明朗的天际线。</p>
+                </div>
+              </div>
+
+              <!-- Ad Block 3: Sticky bottom floating banner -->
+              <div class="mock-ad-sticky" aria-hidden="true">
+                <span class="mock-ad-sticky-text">
+                  <span class="mock-ad-tag">广告</span>
+                  <span>🎁 免费抽奖 · 点击领取大奖</span>
+                </span>
+                <span class="mock-ad-sticky-btn">立即领</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </article>
   </section>
 
-  <section id="engines" class="section">
+  <section id="engines" class="section reveal">
     <div class="section-head">
       <h2>四种引擎，自由切换</h2>
       <span>ParaLeaf 本体完全免费，无广告、无会员、不追踪个人数据</span>
@@ -322,7 +1805,7 @@
     </div>
   </section>
 
-  <section id="support" class="section">
+  <section id="support" class="section reveal">
     <div class="support">
       <div>
         <h2>喜欢 ParaLeaf？请开发者喝杯咖啡</h2>
@@ -349,18 +1832,6 @@
       </div>
     </div>
   </div>
-  <script>
-    (function () {
-      var openBtn = document.getElementById('openWechatTip');
-      var closeBtn = document.getElementById('closeWechatTip');
-      var modal = document.getElementById('wechatModal');
-      if (!openBtn || !modal) return;
-      openBtn.addEventListener('click', function () { modal.classList.add('open'); });
-      closeBtn.addEventListener('click', function () { modal.classList.remove('open'); });
-      modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.classList.remove('open'); });
-    })();
-  </script>
 
   <footer>
     <div>
@@ -375,5 +1846,514 @@
     </div>
   </footer>
 </div>
+
+<script>
+(function () {
+  'use strict';
+
+  var prefersReducedMotion = Boolean(
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+  /* =========================================================
+     1. Subtle Scroll Reveal (defaults to visible without JS)
+     ========================================================= */
+  (function initReveal() {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+    var nodes = document.querySelectorAll('.reveal');
+    if (!nodes.length) return;
+    document.documentElement.classList.add('js-reveal');
+
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+    nodes.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) {
+        el.classList.add('is-visible');
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  })();
+
+  /* Helper: animate hairline progress bar inside phone during auto-play */
+  function runProgressBar(fillEl, durationMs) {
+    if (!fillEl || prefersReducedMotion) return;
+    fillEl.style.transition = 'none';
+    fillEl.style.transform = 'scaleX(0)';
+    void fillEl.offsetWidth;
+    fillEl.style.transition = 'transform ' + durationMs + 'ms linear';
+    fillEl.style.transform = 'scaleX(1)';
+  }
+  function resetProgressBar(fillEl) {
+    if (!fillEl) return;
+    fillEl.style.transition = 'none';
+    fillEl.style.transform = 'scaleX(0)';
+  }
+
+  /* Registry for viewport-aware auto-play controllers */
+  var autoControllers = [];
+
+  function registerAutoRow(rowEl, statusEl, resumeBtn, progressEl, steps) {
+    var ctrl = {
+      rowEl: rowEl,
+      inView: false,
+      manualPaused: false,
+      timer: null,
+      stepIndex: 0,
+      start: function () {
+        if (prefersReducedMotion || ctrl.manualPaused || !ctrl.inView || document.hidden) return;
+        ctrl.stopTimer();
+        rowEl.classList.add('is-auto');
+        rowEl.classList.remove('is-manual');
+        if (statusEl) statusEl.textContent = '自动演示中 · 点一下接管';
+        var step = steps[ctrl.stepIndex];
+        step.apply();
+        runProgressBar(progressEl, step.duration);
+        ctrl.timer = window.setTimeout(function () {
+          ctrl.stepIndex = (ctrl.stepIndex + 1) % steps.length;
+          ctrl.start();
+        }, step.duration);
+      },
+      stopTimer: function () {
+        if (ctrl.timer) {
+          window.clearTimeout(ctrl.timer);
+          ctrl.timer = null;
+        }
+        resetProgressBar(progressEl);
+      },
+      pauseForManual: function () {
+        if (ctrl.manualPaused) return;
+        ctrl.manualPaused = true;
+        ctrl.stopTimer();
+        rowEl.classList.remove('is-auto');
+        rowEl.classList.add('is-manual');
+        if (statusEl) statusEl.textContent = '手动体验中';
+      },
+      resumeAuto: function () {
+        ctrl.manualPaused = false;
+        ctrl.stepIndex = 0;
+        rowEl.classList.remove('is-manual');
+        if (prefersReducedMotion) {
+          if (statusEl) statusEl.textContent = '点一下试试';
+          return;
+        }
+        ctrl.start();
+      }
+    };
+
+    if (resumeBtn) {
+      resumeBtn.addEventListener('click', function () {
+        ctrl.resumeAuto();
+      });
+    }
+
+    autoControllers.push(ctrl);
+    return ctrl;
+  }
+
+  /* =========================================================
+     2. Row 01 — Bilingual Reading Live Demo
+     ========================================================= */
+  var row1 = document.getElementById('rowBilingual');
+  var demo1Screen = document.getElementById('demo1Screen');
+  var demo1Status = document.getElementById('demo1Status');
+  var demo1Resume = document.getElementById('demo1Resume');
+  var demo1Progress = document.getElementById('demo1Progress');
+  var demo1OnlyBtn = document.getElementById('demo1OnlyBtn');
+  var demo1TranslateBtn = document.getElementById('demo1TranslateBtn');
+  var demo1TranslateLabel = document.getElementById('demo1TranslateLabel');
+  var demo1SegBtns = row1 ? row1.querySelectorAll('.seg-btn[data-mode]') : [];
+  var demo1Mode = 'bilingual';
+
+  function setDemo1Mode(mode) {
+    demo1Mode = mode;
+    if (!demo1Screen) return;
+    demo1Screen.setAttribute('data-mode', mode);
+
+    demo1SegBtns.forEach(function (btn) {
+      var active = btn.getAttribute('data-mode') === mode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    var isTranslated = mode !== 'orig';
+    if (demo1TranslateBtn) {
+      demo1TranslateBtn.classList.toggle('is-solid', isTranslated);
+    }
+    if (demo1TranslateLabel) {
+      demo1TranslateLabel.textContent = isTranslated ? '原文' : '翻译';
+    }
+    if (demo1OnlyBtn) {
+      var isOnly = mode === 'only';
+      demo1OnlyBtn.classList.toggle('is-active', isOnly);
+      demo1OnlyBtn.textContent = isOnly ? '✓ 仅看译文' : '仅看译文';
+      demo1OnlyBtn.setAttribute('aria-pressed', isOnly ? 'true' : 'false');
+    }
+  }
+
+  if (row1 && demo1Screen) {
+    setDemo1Mode(prefersReducedMotion ? 'bilingual' : 'orig');
+
+    var ctrl1 = registerAutoRow(row1, demo1Status, demo1Resume, demo1Progress, [
+      { duration: 2200, apply: function () { setDemo1Mode('orig'); } },
+      { duration: 3600, apply: function () { setDemo1Mode('bilingual'); } },
+      { duration: 2600, apply: function () { setDemo1Mode('only'); } }
+    ]);
+
+    demo1SegBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        ctrl1.pauseForManual();
+        setDemo1Mode(btn.getAttribute('data-mode'));
+      });
+    });
+
+    if (demo1TranslateBtn) {
+      demo1TranslateBtn.addEventListener('click', function () {
+        ctrl1.pauseForManual();
+        setDemo1Mode(demo1Mode === 'orig' ? 'bilingual' : 'orig');
+      });
+    }
+
+    if (demo1OnlyBtn) {
+      demo1OnlyBtn.addEventListener('click', function () {
+        ctrl1.pauseForManual();
+        setDemo1Mode(demo1Mode === 'only' ? 'bilingual' : 'only');
+      });
+    }
+  }
+
+  /* =========================================================
+     3. Row 02 — Custom Glossary Live Demo
+     ========================================================= */
+  var row2 = document.getElementById('rowGlossary');
+  var demo2Screen = document.getElementById('demo2Screen');
+  var demo2Status = document.getElementById('demo2Status');
+  var demo2Resume = document.getElementById('demo2Resume');
+  var demo2Progress = document.getElementById('demo2Progress');
+  var demo2TagBtn = document.getElementById('demo2TagBtn');
+  var demo2TagZh = document.getElementById('demo2TagZh');
+  var demo2BodyZh = document.getElementById('demo2BodyZh');
+  var demo2CtaBtn = document.getElementById('demo2CtaBtn');
+  var demo2ResetBtn = document.getElementById('demo2ResetBtn');
+  var demo2Backdrop = document.getElementById('demo2Backdrop');
+  var demo2SheetClose = document.getElementById('demo2SheetClose');
+  var demo2Input = document.getElementById('demo2Input');
+  var demo2SaveBtn = document.getElementById('demo2SaveBtn');
+  var demo2Toast = document.getElementById('demo2Toast');
+
+  var demo2Fixed = false;
+  var demo2SheetOpen = false;
+  var demo2ToastTimer = null;
+
+  function triggerSageFlash(el) {
+    if (!el || prefersReducedMotion) return;
+    el.classList.remove('flash-sage');
+    void el.offsetWidth;
+    el.classList.add('flash-sage');
+  }
+
+  function showDemo2Toast() {
+    if (!demo2Toast) return;
+    if (demo2ToastTimer) window.clearTimeout(demo2ToastTimer);
+    demo2Toast.classList.add('is-visible');
+    demo2ToastTimer = window.setTimeout(function () {
+      demo2Toast.classList.remove('is-visible');
+    }, 2400);
+  }
+
+  function hideDemo2Toast() {
+    if (!demo2Toast) return;
+    if (demo2ToastTimer) window.clearTimeout(demo2ToastTimer);
+    demo2Toast.classList.remove('is-visible');
+  }
+
+  function setDemo2Sheet(open) {
+    demo2SheetOpen = open;
+    if (demo2Screen) demo2Screen.classList.toggle('is-sheet-open', open);
+    updateDemo2Cta();
+  }
+
+  function updateDemo2Cta() {
+    if (!demo2CtaBtn) return;
+    if (demo2SheetOpen) {
+      demo2CtaBtn.textContent = '保存并全站生效';
+      demo2CtaBtn.classList.add('is-done');
+    } else if (demo2Fixed) {
+      demo2CtaBtn.textContent = '再换个译名试试';
+      demo2CtaBtn.classList.add('is-done');
+    } else {
+      demo2CtaBtn.textContent = '点我修改「佳能重写」';
+      demo2CtaBtn.classList.remove('is-done');
+    }
+  }
+
+  function resetDemo2State(keepInputValue) {
+    demo2Fixed = false;
+    setDemo2Sheet(false);
+    hideDemo2Toast();
+    if (demo2TagBtn) demo2TagBtn.classList.remove('is-fixed');
+    if (demo2BodyZh) demo2BodyZh.classList.remove('is-fixed');
+    if (demo2TagZh) demo2TagZh.textContent = '佳能重写';
+    if (demo2BodyZh) demo2BodyZh.textContent = '佳能重写';
+    if (!keepInputValue && demo2Input) demo2Input.value = '原作改写';
+    updateDemo2Cta();
+  }
+
+  function applyDemo2Glossary(customTerm) {
+    var term = (customTerm || '').trim();
+    if (!term) {
+      term = '原作改写';
+      if (demo2Input) demo2Input.value = term;
+    }
+    demo2Fixed = true;
+    setDemo2Sheet(false);
+    if (demo2TagBtn) demo2TagBtn.classList.add('is-fixed');
+    if (demo2BodyZh) demo2BodyZh.classList.add('is-fixed');
+    if (demo2TagZh) demo2TagZh.textContent = term;
+    if (demo2BodyZh) demo2BodyZh.textContent = term;
+    triggerSageFlash(demo2TagBtn);
+    triggerSageFlash(demo2BodyZh);
+    showDemo2Toast();
+    updateDemo2Cta();
+  }
+
+  if (row2 && demo2Screen) {
+    resetDemo2State(false);
+
+    var ctrl2 = registerAutoRow(row2, demo2Status, demo2Resume, demo2Progress, [
+      { duration: 2200, apply: function () { resetDemo2State(false); } },
+      { duration: 2200, apply: function () {
+          if (demo2Input) demo2Input.value = '原作改写';
+          setDemo2Sheet(true);
+        }
+      },
+      { duration: 3400, apply: function () { applyDemo2Glossary('原作改写'); } }
+    ]);
+
+    if (demo2TagBtn) {
+      demo2TagBtn.addEventListener('click', function () {
+        ctrl2.pauseForManual();
+        setDemo2Sheet(true);
+      });
+    }
+
+    if (demo2CtaBtn) {
+      demo2CtaBtn.addEventListener('click', function () {
+        ctrl2.pauseForManual();
+        if (demo2SheetOpen) {
+          applyDemo2Glossary(demo2Input ? demo2Input.value : '原作改写');
+        } else {
+          setDemo2Sheet(true);
+        }
+      });
+    }
+
+    if (demo2ResetBtn) {
+      demo2ResetBtn.addEventListener('click', function () {
+        ctrl2.pauseForManual();
+        resetDemo2State(false);
+      });
+    }
+
+    if (demo2Backdrop) {
+      demo2Backdrop.addEventListener('click', function () {
+        ctrl2.pauseForManual();
+        setDemo2Sheet(false);
+      });
+    }
+
+    if (demo2SheetClose) {
+      demo2SheetClose.addEventListener('click', function () {
+        ctrl2.pauseForManual();
+        setDemo2Sheet(false);
+      });
+    }
+
+    if (demo2Input) {
+      demo2Input.addEventListener('focus', function () {
+        ctrl2.pauseForManual();
+      });
+      demo2Input.addEventListener('input', function () {
+        ctrl2.pauseForManual();
+      });
+      demo2Input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          ctrl2.pauseForManual();
+          applyDemo2Glossary(demo2Input.value);
+        }
+      });
+    }
+
+    if (demo2SaveBtn) {
+      demo2SaveBtn.addEventListener('click', function () {
+        ctrl2.pauseForManual();
+        applyDemo2Glossary(demo2Input ? demo2Input.value : '原作改写');
+      });
+    }
+  }
+
+  /* =========================================================
+     4. Row 03 — AdBlock Toggle Live Demo
+     ========================================================= */
+  var row3 = document.getElementById('rowAdblock');
+  var demo3Screen = document.getElementById('demo3Screen');
+  var demo3Status = document.getElementById('demo3Status');
+  var demo3Resume = document.getElementById('demo3Resume');
+  var demo3Progress = document.getElementById('demo3Progress');
+  var demo3PhoneSwitch = document.getElementById('demo3PhoneSwitch');
+  var demo3OutToggle = document.getElementById('demo3OutToggle');
+  var demo3OutTitle = document.getElementById('demo3OutTitle');
+  var demo3OutSub = document.getElementById('demo3OutSub');
+  var demo3OutSwitchVisual = document.getElementById('demo3OutSwitchVisual');
+  var demo3Badge = document.getElementById('demo3Badge');
+  var demo3Count = document.getElementById('demo3Count');
+
+  var demo3On = true;
+  var demo3TickTimers = [];
+
+  function clearDemo3Ticks() {
+    demo3TickTimers.forEach(function (t) { window.clearTimeout(t); });
+    demo3TickTimers = [];
+  }
+
+  function setDemo3State(isOn, animateCount) {
+    demo3On = isOn;
+    clearDemo3Ticks();
+    if (demo3Screen) demo3Screen.classList.toggle('is-clean', isOn);
+
+    var checkedStr = isOn ? 'true' : 'false';
+    if (demo3PhoneSwitch) demo3PhoneSwitch.setAttribute('aria-checked', checkedStr);
+    if (demo3OutToggle) {
+      demo3OutToggle.setAttribute('aria-checked', checkedStr);
+      demo3OutToggle.classList.toggle('is-on', isOn);
+    }
+    if (demo3OutSwitchVisual) demo3OutSwitchVisual.setAttribute('aria-checked', checkedStr);
+    if (demo3OutTitle) demo3OutTitle.textContent = isOn ? '关闭广告拦截' : '开启广告拦截';
+    if (demo3OutSub) demo3OutSub.textContent = isOn ? '当前已开启 · 已拦截 3 处干扰' : '当前已关闭 · 页面出现 3 处广告';
+    if (demo3Badge) demo3Badge.classList.toggle('is-active', isOn);
+
+    if (demo3Count) {
+      if (!isOn) {
+        demo3Count.textContent = '0';
+      } else if (!animateCount || prefersReducedMotion) {
+        demo3Count.textContent = '3';
+      } else {
+        demo3Count.textContent = '1';
+        demo3TickTimers.push(window.setTimeout(function () { demo3Count.textContent = '2'; }, 90));
+        demo3TickTimers.push(window.setTimeout(function () {
+          demo3Count.textContent = '3';
+          if (demo3Badge) {
+            demo3Badge.classList.remove('is-pop');
+            void demo3Badge.offsetWidth;
+            demo3Badge.classList.add('is-pop');
+          }
+        }, 190));
+      }
+    }
+  }
+
+  if (row3 && demo3Screen) {
+    setDemo3State(prefersReducedMotion ? true : false, false);
+
+    var ctrl3 = registerAutoRow(row3, demo3Status, demo3Resume, demo3Progress, [
+      { duration: 2200, apply: function () { setDemo3State(false, false); } },
+      { duration: 3400, apply: function () { setDemo3State(true, true); } }
+    ]);
+
+    function toggleDemo3Manual() {
+      ctrl3.pauseForManual();
+      setDemo3State(!demo3On, true);
+    }
+
+    if (demo3PhoneSwitch) demo3PhoneSwitch.addEventListener('click', toggleDemo3Manual);
+    if (demo3OutToggle) demo3OutToggle.addEventListener('click', toggleDemo3Manual);
+  }
+
+  /* =========================================================
+     5. Viewport Observer for Auto-Play Controllers
+     ========================================================= */
+  if (!prefersReducedMotion && 'IntersectionObserver' in window && autoControllers.length) {
+    var autoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        for (var i = 0; i < autoControllers.length; i++) {
+          var ctrl = autoControllers[i];
+          if (ctrl.rowEl === entry.target) {
+            ctrl.inView = entry.isIntersecting;
+            if (ctrl.inView && !ctrl.manualPaused) {
+              ctrl.start();
+            } else if (!ctrl.inView) {
+              ctrl.stopTimer();
+              ctrl.rowEl.classList.remove('is-auto');
+            }
+            break;
+          }
+        }
+      });
+    }, { threshold: 0.35 });
+
+    autoControllers.forEach(function (ctrl) {
+      autoObserver.observe(ctrl.rowEl);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      autoControllers.forEach(function (ctrl) {
+        if (document.hidden) {
+          ctrl.stopTimer();
+        } else if (ctrl.inView && !ctrl.manualPaused) {
+          ctrl.start();
+        }
+      });
+    });
+  }
+
+  /* =========================================================
+     6. WeChat Tip Modal (short-viewport safe + focus restore)
+     ========================================================= */
+  (function initWechatModal() {
+    var openBtn = document.getElementById('openWechatTip');
+    var closeBtn = document.getElementById('closeWechatTip');
+    var modal = document.getElementById('wechatModal');
+    if (!openBtn || !modal) return;
+    var lastFocused = null;
+
+    function openModal() {
+      lastFocused = document.activeElement;
+      modal.classList.add('open');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      } else {
+        openBtn.focus();
+      }
+      lastFocused = null;
+    }
+
+    openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeModal();
+      }
+    });
+  })();
+})();
+</script>
 </body>
 </html>
