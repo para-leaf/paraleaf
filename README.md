@@ -25,16 +25,16 @@
 
 ## 安装与校验 / Download & Verify
 
-- 正式包名：（安装包仅 **2.35 MB**，仅申请  唯一权限）
-- 最新版本：（，Android 8.0+ / ARM64）
-- APK SHA-256：
-- 签名证书 SHA-256：
+- 正式包名：`app.paraleaf`（安装包仅 **2.35 MB**，仅申请 `INTERNET` 唯一权限）
+- 最新版本：`v0.1.1-beta`（`versionCode 2`，Android 8.0+ / ARM64）
+- APK SHA-256：`608aad35e09243845086f2189bd2cc9354582a8ecbe88c75d9a14f6571589b1d`
+- 签名证书 SHA-256：`90c8af8376921cefcef39aaff5456d035e33c7f5d8c03259fd764c4debf00419`
 
 ## 请开发者喝杯咖啡 / Buy Me a Coffee
 
 ParaLeaf 本体完全免费，无广告、无会员、无付费墙。如果它帮你省下了查词与关广告的烦躁，欢迎随心请开发者喝杯咖啡：
 
-- **海外 / International**：[☕ Ko-fi — ko-fi.com/paraleaf](https://ko-fi.com/paraleaf)
+- **海外 / International**：[Ko-fi — ko-fi.com/paraleaf](https://ko-fi.com/paraleaf)
 - **国内 / WeChat**：访问 [paraleaf.dev/#support](https://paraleaf.dev/#support) 或直接扫码下方 ParaLeaf 专属微信赞赏码：
 
 <p align="center">
