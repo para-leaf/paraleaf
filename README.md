@@ -7,7 +7,6 @@
 - **历史版本 / Releases**: [GitHub Releases](https://github.com/para-leaf/paraleaf/releases)
 - **问题与建议 / Feedback**: [GitHub Issues](https://github.com/para-leaf/paraleaf/issues)
 - **隐私政策 / Privacy**: [https://paraleaf.dev/privacy](https://paraleaf.dev/privacy)
-- **请作者喝杯咖啡 / Support**: [Ko-fi (海外)](https://ko-fi.com/paraleaf) · [微信赞赏码 (国内)](https://paraleaf.dev/#support)
 
 ![ParaLeaf Preview](site/assets/og-cover.png)
 
