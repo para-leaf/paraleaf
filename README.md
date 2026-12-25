@@ -7,6 +7,7 @@
 - **历史版本 / Releases**: [GitHub Releases](https://github.com/para-leaf/paraleaf/releases)
 - **问题与建议 / Feedback**: [GitHub Issues](https://github.com/para-leaf/paraleaf/issues)
 - **隐私政策 / Privacy**: [https://paraleaf.dev/privacy](https://paraleaf.dev/privacy)
+- **请作者喝杯咖啡 / Support**: [Ko-fi (海外)](https://ko-fi.com/paraleaf) · [微信赞赏码 (国内)](https://paraleaf.dev/#support)
 
 ![ParaLeaf Preview](site/assets/og-cover.png)
 
@@ -20,14 +21,26 @@
    - **有道在线**（免费 · 免翻墙 · 国内直连快）
    - **离线精译 · 混元**（免费 · 可选按需下载 1.13 GB 本地模型 · 断网可用）
    - **自带接口（进阶）**（接入你自己的 OpenAI 兼容接口）
+5. **自动更新提醒**：每日最多静默检查一次官网更新清单，有新版温和提示，覆盖安装无损保留书签、词表与本地模型。
 
 ## 安装与校验 / Download & Verify
 
-- 正式包名：`app.paraleaf`（安装包仅 **2.20 MB**，仅申请 `INTERNET` 唯一权限）
-- 最新版本：`v0.1.0-beta`（Android 8.0+ / ARM64）
-- APK SHA-256：`dc338f607020508f7da2507b175c377cf61e7d5eeb7eba0468c1690b749c7d0f`
-- 签名证书 SHA-256：`90c8af8376921cefcef39aaff5456d035e33c7f5d8c03259fd764c4debf00419`
+- 正式包名：（安装包仅 **2.35 MB**，仅申请  唯一权限）
+- 最新版本：（，Android 8.0+ / ARM64）
+- APK SHA-256：
+- 签名证书 SHA-256：
 
-> 本仓库用于 ParaLeaf 官方发布、官网托管与用户反馈收集。ParaLeaf 本体完全免费，无广告、无埋点、不收集任何个人数据。
+## 请开发者喝杯咖啡 / Buy Me a Coffee
+
+ParaLeaf 本体完全免费，无广告、无会员、无付费墙。如果它帮你省下了查词与关广告的烦躁，欢迎随心请开发者喝杯咖啡：
+
+- **海外 / International**：[☕ Ko-fi — ko-fi.com/paraleaf](https://ko-fi.com/paraleaf)
+- **国内 / WeChat**：访问 [paraleaf.dev/#support](https://paraleaf.dev/#support) 或直接扫码下方 ParaLeaf 专属微信赞赏码：
+
+<p align="center">
+  <img src="site/assets/wechat-tip.png" width="260" alt="ParaLeaf 微信赞赏码" />
+</p>
+
+> 本仓库用于 ParaLeaf 官方发布、官网托管与用户反馈收集。ParaLeaf 本体完全免费，不收集任何个人数据。
 >
 > ※ 展示图片均为功能演示 Demo，不代表开发者立场。

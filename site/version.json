@@ -1,13 +1,13 @@
 {
   "app": "ParaLeaf",
   "packageId": "app.paraleaf",
-  "versionName": "0.1.0-beta",
-  "versionCode": 1,
+  "versionName": "0.1.1-beta",
+  "versionCode": 2,
   "minSdk": 26,
   "abi": "arm64-v8a",
-  "sizeBytes": 2209365,
-  "sha256": "dc338f607020508f7da2507b175c377cf61e7d5eeb7eba0468c1690b749c7d0f",
+  "sizeBytes": 2352781,
+  "sha256": "608aad35e09243845086f2189bd2cc9354582a8ecbe88c75d9a14f6571589b1d",
   "certSha256": "90c8af8376921cefcef39aaff5456d035e33c7f5d8c03259fd764c4debf00419",
-  "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.0-beta.apk",
-  "releaseNotes": "首个正式包名公测版（app.paraleaf）：双语对照阅读、划词/长按自定义译名词表、默认屏蔽悬浮广告与弹窗、支持 Google 在线 / 有道国内直连 / 混元 1.8B 本地离线精译 / 自带接口。"
+  "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.1-beta.apk",
+  "releaseNotes": "新增：启动每日静默检查更新提醒（可忽略版本），「关于 ParaLeaf」新增双轨请作者喝杯咖啡页面（微信赞赏码一键存相册 + 海外 Ko-fi）。"
 }
