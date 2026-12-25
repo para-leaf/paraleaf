@@ -13,36 +13,57 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create GitHub Release with APK
+      - name: Strict Verify & Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
+          set -euo pipefail
           VER="${TAG#v}"
           APK="site/downloads/ParaLeaf-${VER}.apk"
+
+          # Hard Gate 1: Exact APK must exist (never fall back to an older APK!)
           if [ ! -f "$APK" ]; then
-            APK=$(ls site/downloads/ParaLeaf-*.apk | head -n 1)
+            echo "ERROR: Exact APK $APK not found for tag $TAG!" >&2
+            exit 1
           fi
-          SHA=$(sha256sum "$APK" | awk '{print $1}')
-          RELEASE_NOTES=$(python3 -c 'import json; d=json.load(open("site/version.json")); print(d.get("releaseNotes",""))' 2>/dev/null || true)
+
+          # Hard Gate 2: Refuse to overwrite an existing Release binary
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "ERROR: Release $TAG already exists! Never overwrite published binaries." >&2
+            exit 1
+          fi
+
+          # Hard Gate 3: Cross-verify APK bytes & SHA-256 strictly match site/version.json
+          ACTUAL_SHA=$(sha256sum "$APK" | awk '{print $1}')
+          ACTUAL_SIZE=$(stat -c '%s' "$APK")
+          RELEASE_BODY=$(python3 - "$VER" "$ACTUAL_SHA" "$ACTUAL_SIZE" <<'PY'
+          import sys, json
+          ver, actual_sha, actual_size = sys.argv[1], sys.argv[2], int(sys.argv[3])
+          with open("site/version.json", encoding="utf-8") as f:
+              d = json.load(f)
+          assert d["packageId"] == "app.paraleaf", f"Unexpected packageId: {d['packageId']}"
+          assert d["versionName"] == ver, f"version.json versionName={d['versionName']} != tag {ver}"
+          assert int(d["sizeBytes"]) == actual_size, f"Size mismatch: json={d['sizeBytes']} actual={actual_size}"
+          assert d["sha256"].lower() == actual_sha.lower(), f"SHA mismatch: json={d['sha256']} actual={actual_sha}"
+          notes = d.get("releaseNotes", "").strip()
+          print(notes)
+          PY
+          )
+
           NOTES=$(cat <<EOF
           ## ParaLeaf ${TAG}
 
-          ### 更新说明
-          ${RELEASE_NOTES:-包含体验优化与问题修复。}
+          ${RELEASE_BODY}
 
-          ### 下载与校验
           - **官网直链下载**: https://paraleaf.dev
           - **正式包名**: \`app.paraleaf\` (Android 8.0+ / ARM64)
-          - **APK SHA-256**: \`${SHA}\`
+          - **体积**: ${ACTUAL_SIZE} bytes
+          - **APK SHA-256**: \`${ACTUAL_SHA}\`
           - **隐私政策**: https://paraleaf.dev/privacy
 
           覆盖安装将自动保留你的原有书签、个人词表与离线模型。
           EOF
           )
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$APK" --clobber
-            gh release edit "$TAG" --notes "$NOTES"
-          else
-            gh release create "$TAG" "$APK" --title "ParaLeaf ${TAG}" --notes "$NOTES"
-          fi
+
+          gh release create "$TAG" "$APK" --title "ParaLeaf ${TAG}" --notes "$NOTES"
