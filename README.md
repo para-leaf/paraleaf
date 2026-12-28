@@ -24,9 +24,9 @@
 
 ## 安装与校验 / Download & Verify
 
-- 正式包名：`app.paraleaf`（安装包仅 **2.36 MB**，仅申请 `INTERNET` 唯一权限）
-- 最新版本：`v0.1.2-beta`（`versionCode 3`，Android 8.0+ / ARM64）
-- APK SHA-256：`03aa5246017096dd14eb66e9be1fbc9d5f008a265fe5c99c13e7bb23ba69d2b0`
+- 正式包名：`app.paraleaf`（安装包仅 **2.25 MB**，仅申请 `INTERNET` 唯一权限）
+- 最新版本：`v0.1.3-beta`（`versionCode 4`，Android 8.0+ / ARM64）
+- APK SHA-256：`24f02025875662325c0fa2c94686eab3f533b0a324ab4c84e9b3988a0b94573e`
 - 签名证书 SHA-256：`90c8af8376921cefcef39aaff5456d035e33c7f5d8c03259fd764c4debf00419`
 
 ### 最新更新（v0.1.2-beta）

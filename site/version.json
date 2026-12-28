@@ -1,13 +1,13 @@
 {
   "app": "ParaLeaf",
   "packageId": "app.paraleaf",
-  "versionName": "0.1.2-beta",
-  "versionCode": 3,
+  "versionName": "0.1.3-beta",
+  "versionCode": 4,
   "minSdk": 26,
   "abi": "arm64-v8a",
   "sizeBytes": 2356877,
-  "sha256": "03aa5246017096dd14eb66e9be1fbc9d5f008a265fe5c99c13e7bb23ba69d2b0",
+  "sha256": "24f02025875662325c0fa2c94686eab3f533b0a324ab4c84e9b3988a0b94573e",
   "certSha256": "90c8af8376921cefcef39aaff5456d035e33c7f5d8c03259fd764c4debf00419",
-  "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.2-beta.apk",
-  "releaseNotes": "修复：1) Google 翻译（尤其日译中）偶发中途输出英文句的问题，新增目标语校验与自动补译；2) 添加自定义译名后 Google 偶发跳过该段（切混元正常、切回谷歌仍跳过）的问题，增加单段自愈重试并防止未译结果污染缓存；3) 词表输入提示与常见示例改为无 IP 中立样例。"
+  "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.3-beta.apk",
+  "releaseNotes": "修复：1) 解决 Google 翻译遇到日文短拟声词/语气词偶发复读暴走上百字的问题（<0.01ms 零开销检测 + 静默补译与安全兜底折叠）；2) 增强 WebView 第三方 Cookie 兼容性，改善 AO3 等站点人机验证稳定性。"
 }
