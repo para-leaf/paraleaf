@@ -4,59 +4,125 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>隐私政策 / Privacy Policy — ParaLeaf</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%232B73E8'/%3E%3Cg transform='translate(128,128) scale(1.16) translate(-131,-127)'%3E%3Cpath d='M76 178C58 147 67 101 102 75C116 65 133 60 150 59C153 80 147 107 132 132C117 156 97 171 76 178Z' fill='%23B8D4FF' fill-opacity='0.92'/%3E%3Cpath d='M107 191C104 168 111 138 128 112C146 86 169 70 193 66C201 99 191 139 162 167C146 183 126 190 107 191Z' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-  :root { --paper:#F5F2EB; --card:#FCFBF8; --ink:#1C1917; --muted:#5C564F; --sage:#3D5E51; --line:rgba(28,25,23,0.10); }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--paper); color:var(--ink); font-family:-apple-system,"PingFang SC","SF Pro Text",sans-serif; line-height:1.75; -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:760px; margin:0 auto; padding:36px 24px 72px; }
-  a { color:var(--sage); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--line); margin-bottom:32px; font-size:14.5px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:32px 30px; }
-  h1 { font-size:28px; font-weight:700; letter-spacing:-0.02em; margin-bottom:6px; }
-  .date { font-size:13.5px; color:var(--muted); margin-bottom:26px; }
-  h2 { font-size:18px; font-weight:700; margin:24px 0 8px; }
-  p, li { font-size:15px; color:#332F2B; margin-bottom:10px; }
-  ul { padding-left:20px; margin-bottom:12px; }
-  hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+  :root {
+    --bg: #FFFFFF;
+    --bg-alt: #F7F8FA;
+    --ink: #18191C;
+    --body: #5F6368;
+    --meta: #9AA0A6;
+    --blue: #2B73E8;
+    --line: rgba(24, 25, 28, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Text", "Hiragino Sans GB", sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .top-band {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .top {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+  }
+  .top span { color: var(--meta); }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 52px 24px 88px;
+  }
+  h1 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .date {
+    font-size: 13.5px;
+    color: var(--meta);
+    margin-bottom: 36px;
+  }
+  h2 {
+    font-size: 17.5px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    margin: 30px 0 10px;
+  }
+  p, li {
+    font-size: 15px;
+    color: var(--body);
+    margin-bottom: 11px;
+  }
+  strong { color: var(--ink); font-weight: 600; }
+  ul { padding-left: 20px; margin-bottom: 14px; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    background: var(--bg-alt);
+    color: var(--ink);
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+  }
+  hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 36px 0;
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="top-band">
   <div class="top">
     <a href="/">← 返回 ParaLeaf 首页</a>
     <span>paraleaf.dev</span>
   </div>
-  <main class="card">
-    <h1>隐私政策 / Privacy Policy</h1>
-    <div class="date">更新日期 / Updated: 2026-04-28 · 包名 / Package ID: app.paraleaf</div>
-
-    <h2>1. 我们不收集你的个人数据</h2>
-    <p>ParaLeaf 没有账号体系，不含任何第三方广告 SDK、统计 SDK 或行为埋点。开发者不会、也无法获取你的浏览记录、书签、完整自定义词表或 API 密钥。</p>
-
-    <h2>2. 本地数据与备份</h2>
-    <ul>
-      <li>你的书签、历史记录、首页快捷站点与个人自定义词表均保存在你的设备本地存储中；你可通过菜单「备份与恢复」主动将其导出为本地 JSON 文件（备份文件不含任何账号密码或 API 密钥）。</li>
-      <li>如果你填写了自带接口（第三方大模型 API Key），密钥通过 Android 系统密钥库加密存储于本地，绝不会上传至 ParaLeaf 服务器。</li>
-      <li>ParaLeaf 仅申请 <code>INTERNET</code> 唯一网络权限，用于加载你主动访问的网页、你主动触发的翻译与模型下载，以及极轻量的版本检查请求。</li>
-    </ul>
-
-    <h2>3. 翻译、更新检查与离线模型网络说明</h2>
-    <ul>
-      <li><strong>在线翻译引擎</strong>：当你主动点击「翻译」并选择 Google 在线或有道在线时，当前网页中需要翻译的正文片段会直接从你的设备发送至对应翻译服务，受该服务各自的隐私条款约束。请勿对包含个人密码、银行卡号或机密信息的页面开启在线翻译。</li>
-      <li><strong>自带第三方大模型接口（进阶）</strong>：仅当你主动配置并启用自己的第三方兼容接口时，为保证专名和语境一致，客户端可能会随正文附带当前网页标题及该页命中的少量词条提示（最多 14 条）发送至你自己填写的接口地址；ParaLeaf 自身永不上传或收集你的整份词表。</li>
-      <li><strong>离线精译 · 混元</strong>：仅在你主动确认下载时，应用会从魔搭（ModelScope）或 Hugging Face 下载约 1.13 GB 的开源模型文件至本地；安装完成后，离线推理完全在你的手机本地运行，不向网络发送任何正文内容。</li>
-      <li><strong>轻量版本更新检查</strong>：为提醒你及时获取修复版本，应用启动时每日最多静默拉取一次 <code>https://paraleaf.dev/version.json</code>（仅读取纯静态版本号清单，不携带任何设备标识符或个人数据）。</li>
-    </ul>
-
-    <h2>4. 联系我们</h2>
-    <p>如对隐私保护有任何疑问，请联系：<a href="mailto:hi@paraleaf.dev">hi@paraleaf.dev</a></p>
-
-    <hr>
-
-    <h2>English Summary</h2>
-    <p>ParaLeaf (<code>app.paraleaf</code>) has no user accounts, no analytics or advertising SDKs, and requests only the <code>INTERNET</code> permission. Bookmarks, history, shortcuts, custom glossaries, and encrypted API keys are stored locally on your device (and optional JSON backups exclude all credentials and API keys). When you actively trigger online translation, visible webpage text is sent directly from your device to your selected provider; if you configure your own custom LLM endpoint, the page title and up to 14 matched glossary terms for the current page may be included in the prompt to keep names consistent (ParaLeaf never collects or uploads your glossary). Optional offline model downloads (~1.13 GB) occur only on explicit user confirmation and run 100% on-device afterward. At most once per day on launch, the app fetches the static <code>https://paraleaf.dev/version.json</code> manifest without sending any personal or device identifiers. Contact: <a href="mailto:hi@paraleaf.dev">hi@paraleaf.dev</a>.</p>
-  </main>
 </div>
+<main class="wrap">
+  <h1>隐私政策 / Privacy Policy</h1>
+  <div class="date">更新日期 / Updated: 2026-04-28 · 包名 / Package ID: app.paraleaf</div>
+
+  <h2>1. 我们不收集你的个人数据</h2>
+  <p>ParaLeaf 没有账号体系，不含任何第三方广告 SDK、统计 SDK 或行为埋点。开发者不会、也无法获取你的浏览记录、书签、完整自定义词表或 API 密钥。</p>
+
+  <h2>2. 本地数据与备份</h2>
+  <ul>
+    <li>你的书签、历史记录、首页快捷站点与个人自定义词表均保存在你的设备本地存储中；你可通过菜单「备份与恢复」主动将其导出为本地 JSON 文件（备份文件不含任何账号密码或 API 密钥）。</li>
+    <li>如果你填写了自带接口（第三方大模型 API Key），密钥通过 Android 系统密钥库加密存储于本地，绝不会上传至 ParaLeaf 服务器。</li>
+    <li>ParaLeaf 仅申请 <code>INTERNET</code> 唯一网络权限，用于加载你主动访问的网页、你主动触发的翻译与模型下载，以及极轻量的版本检查请求。</li>
+  </ul>
+
+  <h2>3. 翻译、更新检查与离线模型网络说明</h2>
+  <ul>
+    <li><strong>在线翻译引擎</strong>：当你主动点击「翻译」并选择 Google 在线或有道在线时，当前网页中需要翻译的正文片段会直接从你的设备发送至对应翻译服务，受该服务各自的隐私条款约束。请勿对包含个人密码、银行卡号或机密信息的页面开启在线翻译。</li>
+    <li><strong>自带第三方大模型接口（进阶）</strong>：仅当你主动配置并启用自己的第三方兼容接口时，为保证专名和语境一致，客户端可能会随正文附带当前网页标题及该页命中的少量词条提示（最多 14 条）发送至你自己填写的接口地址；ParaLeaf 自身永不上传或收集你的整份词表。</li>
+    <li><strong>离线精译 · 混元</strong>：仅在你主动确认下载时，应用会从魔搭（ModelScope）或 Hugging Face 下载约 1.13 GB 的开源模型文件至本地；安装完成后，离线推理完全在你的手机本地运行，不向网络发送任何正文内容。</li>
+    <li><strong>轻量版本更新检查</strong>：为提醒你及时获取修复版本，应用启动时每日最多静默拉取一次 <code>https://paraleaf.dev/version.json</code>（仅读取纯静态版本号清单，不携带任何设备标识符或个人数据）。</li>
+  </ul>
+
+  <h2>4. 联系我们</h2>
+  <p>如对隐私保护有任何疑问，请联系：<a href="mailto:hi@paraleaf.dev">hi@paraleaf.dev</a></p>
+
+  <hr>
+
+  <h2>English Summary</h2>
+  <p>ParaLeaf (<code>app.paraleaf</code>) has no user accounts, no analytics or advertising SDKs, and requests only the <code>INTERNET</code> permission. Bookmarks, history, shortcuts, custom glossaries, and encrypted API keys are stored locally on your device (and optional JSON backups exclude all credentials and API keys). When you actively trigger online translation, visible webpage text is sent directly from your device to your selected provider; if you configure your own custom LLM endpoint, the page title and up to 14 matched glossary terms for the current page may be included in the prompt to keep names consistent (ParaLeaf never collects or uploads your glossary). Optional offline model downloads (~1.13 GB) occur only on explicit user confirmation and run 100% on-device afterward. At most once per day on launch, the app fetches the static <code>https://paraleaf.dev/version.json</code> manifest without sending any personal or device identifiers. Contact: <a href="mailto:hi@paraleaf.dev">hi@paraleaf.dev</a>.</p>
+</main>
 </body>
 </html>
