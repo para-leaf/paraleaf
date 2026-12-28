@@ -1,13 +1,13 @@
 {
   "app": "ParaLeaf",
   "packageId": "app.paraleaf",
-  "versionName": "0.1.4-beta",
-  "versionCode": 5,
+  "versionName": "0.1.5-beta",
+  "versionCode": 6,
   "minSdk": 26,
   "abi": "arm64-v8a",
-  "sizeBytes": 2360973,
-  "sha256": "46a3f786a8789bc4ccb8bbec03056cba8f5791c6cf014e863aa17b82b6f9fcd5",
+  "sizeBytes": 2364957,
+  "sha256": "1148c3a16487b879a099f04ff77b94b1ca0ff71804188dd69c2baaf5000003dc",
   "certSha256": "90c8af8376921cefcef39aaff5456d035e33c7f5d8c03259fd764c4debf00419",
-  "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.4-beta.apk",
-  "releaseNotes": "新增与加固：1) 菜单「资料库 → 备份与恢复」支持零权限一键导出/合并导入 JSON 备份（含书签、个人词表与首页快捷站点，不含密钥密码）；2) 彻底修复 Google 网页验证回退等待期间取消翻译的锁序卡死（ANR）隐患。"
+  "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.5-beta.apk",
+  "releaseNotes": "重磅更新：1) 全新极简高智视觉与瓷白琉璃双叶图标，去除冗余装饰，菜单与翻译设置全面瘦身；2) 修复论文行内公式（MathJax/KaTeX）换行问题，原样无损嵌入译文；3) 支持保留原文斜体、加粗与下划线情感格式；4) 新增按站点自动翻译（如 arxiv.org），开启后全站页面自动开翻。"
 }
