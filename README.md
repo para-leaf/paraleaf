@@ -5,6 +5,7 @@
 
 - **官网与直链下载 / Website**: [https://paraleaf.dev](https://paraleaf.dev)
 - **历史版本 / Releases**: [GitHub Releases](https://github.com/para-leaf/paraleaf/releases)
+- **Obtainium 一键订阅更新**: [![Get it on Obtainium](https://img.shields.io/badge/Obtainium-一键订阅自动更新-3D5E51?style=flat-square)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/para-leaf/paraleaf)
 - **问题与建议 / Feedback**: [GitHub Issues](https://github.com/para-leaf/paraleaf/issues)
 - **隐私政策 / Privacy**: [https://paraleaf.dev/privacy](https://paraleaf.dev/privacy)
 

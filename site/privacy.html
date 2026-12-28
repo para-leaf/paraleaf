@@ -29,22 +29,24 @@
   </div>
   <main class="card">
     <h1>隐私政策 / Privacy Policy</h1>
-    <div class="date">生效日期 / Effective Date: 2026-04-20 · 包名 / Package ID: app.paraleaf</div>
+    <div class="date">更新日期 / Updated: 2026-04-28 · 包名 / Package ID: app.paraleaf</div>
 
     <h2>1. 我们不收集你的个人数据</h2>
-    <p>ParaLeaf 没有账号体系，不含任何第三方广告 SDK、统计 SDK 或行为埋点。开发者不会、也无法获取你的浏览记录、书签、自定义词表或 API 密钥。</p>
+    <p>ParaLeaf 没有账号体系，不含任何第三方广告 SDK、统计 SDK 或行为埋点。开发者不会、也无法获取你的浏览记录、书签、完整自定义词表或 API 密钥。</p>
 
-    <h2>2. 全部个人数据仅保存在本地</h2>
+    <h2>2. 本地数据与备份</h2>
     <ul>
-      <li>你的书签、历史记录、快捷站点与个人自定义词表均只保存在你的设备本地存储中。</li>
+      <li>你的书签、历史记录、首页快捷站点与个人自定义词表均保存在你的设备本地存储中；你可通过菜单「备份与恢复」主动将其导出为本地 JSON 文件（备份文件不含任何账号密码或 API 密钥）。</li>
       <li>如果你填写了自带接口（第三方大模型 API Key），密钥通过 Android 系统密钥库加密存储于本地，绝不会上传至 ParaLeaf 服务器。</li>
-      <li>ParaLeaf 仅申请 <code>INTERNET</code> 唯一网络权限，用于加载你主动访问的网页及你主动触发的翻译请求。</li>
+      <li>ParaLeaf 仅申请 <code>INTERNET</code> 唯一网络权限，用于加载你主动访问的网页、你主动触发的翻译与模型下载，以及极轻量的版本检查请求。</li>
     </ul>
 
-    <h2>3. 翻译请求与第三方服务</h2>
+    <h2>3. 翻译、更新检查与离线模型网络说明</h2>
     <ul>
-      <li>当你主动点击「翻译」并选择在线翻译引擎（Google 在线、有道在线或你自己配置的第三方接口）时，当前网页中需要翻译的正文片段会直接从你的设备发送至对应翻译服务，受该服务各自的隐私条款约束。请勿对包含个人密码、银行卡号或机密信息的页面开启在线翻译。</li>
-      <li>当你选择「离线精译 · 混元」且完成本地模型安装后，翻译推理完全在你的手机本地运行，不向任何网络发送正文内容。</li>
+      <li><strong>在线翻译引擎</strong>：当你主动点击「翻译」并选择 Google 在线或有道在线时，当前网页中需要翻译的正文片段会直接从你的设备发送至对应翻译服务，受该服务各自的隐私条款约束。请勿对包含个人密码、银行卡号或机密信息的页面开启在线翻译。</li>
+      <li><strong>自带第三方大模型接口（进阶）</strong>：仅当你主动配置并启用自己的第三方兼容接口时，为保证专名和语境一致，客户端可能会随正文附带当前网页标题及该页命中的少量词条提示（最多 14 条）发送至你自己填写的接口地址；ParaLeaf 自身永不上传或收集你的整份词表。</li>
+      <li><strong>离线精译 · 混元</strong>：仅在你主动确认下载时，应用会从魔搭（ModelScope）或 Hugging Face 下载约 1.13 GB 的开源模型文件至本地；安装完成后，离线推理完全在你的手机本地运行，不向网络发送任何正文内容。</li>
+      <li><strong>轻量版本更新检查</strong>：为提醒你及时获取修复版本，应用启动时每日最多静默拉取一次 <code>https://paraleaf.dev/version.json</code>（仅读取纯静态版本号清单，不携带任何设备标识符或个人数据）。</li>
     </ul>
 
     <h2>4. 联系我们</h2>
@@ -53,7 +55,7 @@
     <hr>
 
     <h2>English Summary</h2>
-    <p>ParaLeaf (<code>app.paraleaf</code>) collects zero personal data, includes no analytics or advertising SDKs, and requests only the <code>INTERNET</code> permission. Bookmarks, history, custom glossaries, and encrypted API keys remain strictly on your device. When you actively trigger online translation, only the visible webpage text is sent directly from your device to the translation provider you selected. Offline translation runs 100% locally on-device. Contact: <a href="mailto:hi@paraleaf.dev">hi@paraleaf.dev</a>.</p>
+    <p>ParaLeaf (<code>app.paraleaf</code>) has no user accounts, no analytics or advertising SDKs, and requests only the <code>INTERNET</code> permission. Bookmarks, history, shortcuts, custom glossaries, and encrypted API keys are stored locally on your device (and optional JSON backups exclude all credentials and API keys). When you actively trigger online translation, visible webpage text is sent directly from your device to your selected provider; if you configure your own custom LLM endpoint, the page title and up to 14 matched glossary terms for the current page may be included in the prompt to keep names consistent (ParaLeaf never collects or uploads your glossary). Optional offline model downloads (~1.13 GB) occur only on explicit user confirmation and run 100% on-device afterward. At most once per day on launch, the app fetches the static <code>https://paraleaf.dev/version.json</code> manifest without sending any personal or device identifiers. Contact: <a href="mailto:hi@paraleaf.dev">hi@paraleaf.dev</a>.</p>
   </main>
 </div>
 </body>

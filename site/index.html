@@ -1433,7 +1433,7 @@
     </div>
     <div class="cta-box">
       <div class="cta-row">
-        <a class="btn btn-primary" href="/downloads/ParaLeaf-0.1.3-beta.apk" download>
+        <a class="btn btn-primary" id="heroDownloadBtn" href="/downloads/ParaLeaf-0.1.3-beta.apk" download>
           下载 Android 版 · 2.2 MB
         </a>
         <a class="btn btn-ghost" href="https://github.com/para-leaf/paraleaf/releases" target="_blank" rel="noopener">
@@ -1833,12 +1833,33 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="wechatGuardModal" role="dialog" aria-modal="true" aria-label="请在系统浏览器中打开下载">
+    <div class="modal" style="text-align:left;position:relative;overflow:visible;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+        <h3 style="font-size:17.5px;font-weight:700;color:var(--ink);">请用手机默认浏览器下载</h3>
+        <button class="modal-close" type="button" id="closeWechatGuard" aria-label="关闭">×</button>
+      </div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:14px;">
+        微信 / QQ 内置浏览器会拦截安装包下载，按下面两步即可秒下：
+      </p>
+      <div style="background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.75;color:var(--ink);margin-bottom:16px;">
+        <div><strong>1.</strong> 点击页面右上角的 <strong>⋯</strong> 菜单</div>
+        <div><strong>2.</strong> 选择 <strong>「在默认浏览器中打开」</strong> 后再点下载</div>
+      </div>
+      <div class="modal-foot" style="justify-content:stretch;">
+        <button class="btn btn-primary" type="button" id="copySiteLinkBtn" style="width:100%;">复制网址 paraleaf.dev</button>
+      </div>
+      <p id="copySiteHint" style="font-size:12.5px;color:var(--sage);text-align:center;margin-top:8px;min-height:18px;"></p>
+    </div>
+  </div>
+
   <footer>
     <div>
       <div>© 2026 ParaLeaf · <a href="https://paraleaf.dev">paraleaf.dev</a></div>
       <div class="disclaimer">※ 页面展示画面均为功能演示 Demo，不代表开发者立场。</div>
     </div>
     <div class="foot-links">
+      <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/para-leaf/paraleaf" target="_blank" rel="noopener">Obtainium 自动更新</a>
       <a href="/privacy">隐私政策</a>
       <a href="/version.json">版本信息 JSON</a>
       <a href="https://github.com/para-leaf/paraleaf" target="_blank" rel="noopener">GitHub</a>
@@ -2352,6 +2373,61 @@
         closeModal();
       }
     });
+  })();
+
+  /* =========================================================
+     7. WeChat / QQ In-App Browser Download Guard
+     ========================================================= */
+  (function initInAppDownloadGuard() {
+    var dlBtn = document.getElementById('heroDownloadBtn');
+    var guardModal = document.getElementById('wechatGuardModal');
+    var closeGuard = document.getElementById('closeWechatGuard');
+    var copyBtn = document.getElementById('copySiteLinkBtn');
+    var copyHint = document.getElementById('copySiteHint');
+    if (!dlBtn || !guardModal) return;
+
+    var ua = navigator.userAgent || '';
+    var isInApp = /MicroMessenger|QQ\/|MQQBrowser.*TBS/i.test(ua)
+      || /[?&]previewWechatGuard=1\b/.test(window.location.search || '');
+
+    function openGuard() {
+      guardModal.classList.add('open');
+      if (copyHint) copyHint.textContent = '';
+      if (closeGuard) closeGuard.focus();
+    }
+    function hideGuard() {
+      guardModal.classList.remove('open');
+    }
+
+    dlBtn.addEventListener('click', function (e) {
+      if (!isInApp) return;
+      e.preventDefault();
+      openGuard();
+    });
+    if (closeGuard) closeGuard.addEventListener('click', hideGuard);
+    guardModal.addEventListener('click', function (e) {
+      if (e.target === guardModal) hideGuard();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && guardModal.classList.contains('open')) hideGuard();
+    });
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var url = 'https://paraleaf.dev/';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            if (copyHint) copyHint.textContent = '已复制，去手机浏览器粘贴打开即可下载';
+          }).catch(function () {
+            if (copyHint) copyHint.textContent = '请手动复制：https://paraleaf.dev';
+          });
+        } else {
+          if (copyHint) copyHint.textContent = '请手动复制：https://paraleaf.dev';
+        }
+      });
+    }
+    if (/[?&]previewWechatGuard=1\b/.test(window.location.search || '')) {
+      openGuard();
+    }
   })();
 })();
 </script>
