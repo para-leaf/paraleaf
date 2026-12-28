@@ -35,16 +35,12 @@
 - 修复添加自定义译名后 Google 偶发跳过该段（切混元正常、切回谷歌仍跳过）的问题，增加单段自愈重试、占位符宽容还原与去掩码兜底，并拒绝缓存未译结果。
 - 词表输入框提示与「填入常见示例」全面改为无 IP 中立样例。
 
-## 请开发者喝杯咖啡 / Buy Me a Coffee
+## Buy Me a Coffee
 
 ParaLeaf 本体完全免费，无广告、无会员、无付费墙。如果它帮你省下了查词与关广告的烦躁，欢迎随心请开发者喝杯咖啡：
 
 - **海外 / International**：[Ko-fi — ko-fi.com/paraleaf](https://ko-fi.com/paraleaf)
-- **国内 / WeChat**：访问 [paraleaf.dev/#support](https://paraleaf.dev/#support) 或直接扫码下方 ParaLeaf 专属微信赞赏码：
-
-<p align="center">
-  <img src="site/assets/wechat-tip.png" width="260" alt="ParaLeaf 微信赞赏码" />
-</p>
+- **国内 / WeChat**：访问 [paraleaf.dev/#support](https://paraleaf.dev/#support) 
 
 > 本仓库用于 ParaLeaf 官方发布、官网托管与用户反馈收集。ParaLeaf 本体完全免费，不收集任何个人数据。
 >
