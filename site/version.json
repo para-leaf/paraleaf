@@ -1,13 +1,13 @@
 {
   "app": "ParaLeaf",
   "packageId": "app.paraleaf",
-  "versionName": "0.1.6-beta",
-  "versionCode": 7,
+  "versionName": "0.1.7-beta",
+  "versionCode": 8,
   "minSdk": 26,
   "abi": "arm64-v8a",
-  "sizeBytes": 2364957,
-  "sha256": "34d90e0eb346f8b9d6efb9d233a77bdc1f29736eb1c8cab4cf64e44b17634c33",
+  "sizeBytes": 9033461,
+  "sha256": "cae8c5d0a0c4c765889d66a34ca4e7e4856638138faeed591e58b1ad4aef85c9",
   "certSha256": "90c8af8376921cefcef39aaff5456d035e33c7f5d8c03259fd764c4debf00419",
-  "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.6-beta.apk",
-  "releaseNotes": "热修补丁：彻底修复 arXiv 论文摘要因隐藏 Abstract 标签导致行内 MathJax 倍数/公式仍被拆行的问题，同时将 MathJax/KaTeX 容器纳入全局保护，双端稳定整段零换行。"
+  "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.7-beta.apk",
+  "releaseNotes": "1) 新增图片与漫画翻译（Demo 阶段，本地按需下载识别包，支持多图连续翻页及独立韩文包）；2) 新增默认搜索引擎配置（默认切换为 Google）；3) 升级长按跟手悬浮菜单，优化图片保存与多窗口登录体验。"
 }
