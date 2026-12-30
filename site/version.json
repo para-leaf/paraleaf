@@ -1,13 +1,13 @@
 {
   "app": "ParaLeaf",
   "packageId": "app.paraleaf",
-  "versionName": "0.1.8-beta",
-  "versionCode": 9,
+  "versionName": "0.1.9-beta",
+  "versionCode": 10,
   "minSdk": 26,
   "abi": "arm64-v8a",
   "sizeBytes": 9037557,
-  "sha256": "31b0b280e6bc4f82d765abaf10738e765130ee37f2cf9505f1599925afbbc1e3",
+  "sha256": "26d058e95b0c654e0ebe96069cc0d2aba146421a0d7f7ae5ba837b40eb9c11fe",
   "certSha256": "90c8af8376921cefcef39aaff5456d035e33c7f5d8c03259fd764c4debf00419",
-  "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.8-beta.apk",
-  "releaseNotes": "1) 图片与漫画翻译（Demo）升级检测模型并新增「手动框选补译」，大幅提升日漫、手写与彩铅草稿识别率；2) 补齐识别包完整校验、备用镜像与设置内一键清理入口；3) 修复多处菜单细节、自定义接口缓存隔离与并发更新检查。"
+  "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.9-beta.apk",
+  "releaseNotes": "1) 升级 Google 翻译至新一代整页翻译通道，大幅提升长文与文学语境的自然度与流畅度，保留公式、斜体/加粗与词表；2) 图片与漫画翻译（Demo）优化日漫页横排手写小字与横向框选补译识别准确度。"
 }
