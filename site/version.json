@@ -9,5 +9,5 @@
   "sha256": "a835852479e25c2336ecf020a2680ee45cd759cf88cf838cfc304c186492c7b9",
   "certSha256": "90c8af8376921cefcef39aaff5456d035e33c7f5d8c03259fd764c4debf00419",
   "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.10.apk",
-  "releaseNotes": "1) 推出 2027 创始纪念限定：2027.01.08 前打开应用即可永久解锁冷香槟金火漆印徽章与首页初雪柔光落款（可随时在「关于」页开关，并随 JSON 备份永久保留，到期后将不再签发）。"
+  "releaseNotes": "1) 创始纪念限定：2027.01.08 前打开应用即可永久解锁徽章与纪念首页（可随时在「关于」页开关，并随 JSON 备份永久保留，到期后将不再签发）。"
 }
