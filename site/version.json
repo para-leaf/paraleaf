@@ -1,13 +1,13 @@
 {
   "app": "ParaLeaf",
   "packageId": "app.paraleaf",
-  "versionName": "0.1.10",
-  "versionCode": 11,
+  "versionName": "0.1.11",
+  "versionCode": 12,
   "minSdk": 26,
   "abi": "arm64-v8a",
-  "sizeBytes": 9045917,
-  "sha256": "a835852479e25c2336ecf020a2680ee45cd759cf88cf838cfc304c186492c7b9",
+  "sizeBytes": 9062301,
+  "sha256": "b6dd41542a60799f1c0e8726fd3b77d51098e41860a4eabd55e05cf4f327e106",
   "certSha256": "90c8af8376921cefcef39aaff5456d035e33c7f5d8c03259fd764c4debf00419",
-  "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.10.apk",
-  "releaseNotes": "1) 创始纪念限定：2027.01.08 前打开应用即可永久解锁徽章与纪念首页（可随时在「关于」页开关，并随 JSON 备份永久保留，到期后将不再签发）。"
+  "downloadUrl": "https://paraleaf.dev/downloads/ParaLeaf-0.1.11.apk",
+  "releaseNotes": "1) 漫画翻译修复部分图片加载 404 问题，优化紧邻带框横排文字的分段识别；2) 增强内存与缓存自动回收机制（不清除网站登录状态），降低长期使用与翻译时的内存占用与发热；3) 修复部分浮窗广告拦截失败的问题。"
 }
